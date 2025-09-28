@@ -4,7 +4,7 @@ from django.utils import timezone
 
 
 from .manager import MyAccountManager
-from .constants import GENDER_CHOICES, USER_POSITION_CHOICES, TRANSACTION_TYPES
+from .constants import GENDER_CHOICES
 from utils import GetDateTime, generate_unique_id
 
 class User(AbstractBaseUser, PermissionsMixin):
@@ -30,22 +30,6 @@ class User(AbstractBaseUser, PermissionsMixin):
     gender = models.CharField(max_length=10, choices=GENDER_CHOICES, null=True, blank=True)
     address = models.TextField(null=True, blank=True)
     zip_code = models.CharField(max_length=20, null=True, blank=True)
- 
-    parent = models.ForeignKey('self', on_delete=models.CASCADE, null=True, blank=True, related_name='children' )
-
-    # wallet
-    wallet_balance = models.DecimalField(max_digits=10, decimal_places=2, default=0.00)
-    comfort_award_wallet_balance = models.DecimalField(max_digits=10, decimal_places=2, default=0.00)
-
-    # joining pins
-    invite_tokens = models.PositiveIntegerField(default=0, null=True, blank=True) # if invite tokens = 5, user can invite 5 users only
-
-    # meta data
-    invitation_chain_meta_list = models.JSONField(null=True, blank = True)
-    total_downline_count = models.PositiveIntegerField(default=0)
-    position_name = models.CharField(max_length=255, choices=USER_POSITION_CHOICES, default="CONSUMER")
-
-    got_joining_package = models.BooleanField(default=False)
 
     USERNAME_FIELD = "email"	
     REQUIRED_FIELDS = ["password","contact1"]
@@ -56,33 +40,12 @@ class User(AbstractBaseUser, PermissionsMixin):
 
     objects = MyAccountManager()
 
-    def get_user_invite_hierarchy_dict(self):
-        user=self.parent
-        H_dict = {}
-        while user != None:
-
-            if not user.is_superuser:
-                H_dict["user"] = user.id
-            else:
-                H_dict['admin'] = user.id
-
-            user = user.parent
-        
-        return H_dict
-
     def save(self, *args, **kwargs):
-        td = GetDateTime()
-        if self.dob:
-            self.age  = td.age_from_dob(self.dob)
         
         if not self.id_prefix:
             # Generate a unique ID prefix if not provided
-            self.id_prefix = f"BS{str(generate_unique_id(5))}"
-        
-        if not self.invitation_chain_meta_list:
-            self.invitation_chain_meta_list = self.get_user_invite_hierarchy_dict()
-        
-
+            self.id_prefix = f"CA{str(generate_unique_id(5))}"
+            
         super(User, self).save(*args, **kwargs)
     
     @property
@@ -200,27 +163,3 @@ class PasswordResetToken(models.Model):
         
     def __str__(self):
         return f"Password reset token for {self.user.email}"
-
-class AmountTransaction(models.Model):
-    associated_users = models.ManyToManyField(User, null=True, related_name="transaction_users")
-    amt = models.FloatField(default=0.0)
-
-    type = models.CharField(max_length=255, choices=TRANSACTION_TYPES, default="")
-    new_user_id = models.CharField(max_length=255, blank=True, default="") # only for new user-add
-    class Meta:
-        db_table = 'transaction'
-
-
-    @classmethod
-    def create_transaction_for_new_user(cls, all_associated_users, new_user_pk):
-        """
-        Creates a transaction for a new user and associates users.
-        """
-        tx = cls.objects.create(
-            amt=50, # for indirect_parent
-            type="NEW_USER_ADD",
-            new_user_id=str(new_user_pk)
-        )
-        tx.associated_users.add(*all_associated_users)
-        tx.save()
-        return tx

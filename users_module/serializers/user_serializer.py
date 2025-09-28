@@ -40,15 +40,9 @@ class UserListSerializer(serializers.ModelSerializer):
             "is_superuser",
             "roles",
             "date_joined",
-            "parent",
-            "wallet_balance",
-            "total_downline_count",
-            "invite_tokens",
             "is_distributer",
             "is_admin",
             "is_it",
-            "got_joining_package",
-            "position_name"
         ]
 
 
