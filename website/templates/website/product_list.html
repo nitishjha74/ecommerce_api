@@ -1,0 +1,290 @@
+{% extends 'website/starter.html' %}
+{% load static %}
+{% block page_title %}Products{% endblock page_title %}
+{% block css %}
+<link rel="stylesheet" href="{% static 'website/styles/products.css' %}" />
+{% endblock css %}
+{% block content %}
+
+<!-- Hero Section -->
+<section class="hero-section">
+    <div class="container">
+        <div class="row justify-content-center text-center">
+            <div class="col-lg-8">
+                <h1 class="hero-title">Our Products</h1>
+                <p class="hero-subtitle">Discover our premium range of products designed for your success</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Products Section -->
+<section class="products-section">
+    <div class="container">
+        {% if products %}
+        <div class="row products-grid">
+            {% for product in products %}
+            <div class="col-xl-3 col-lg-4 col-md-6 col-6 mb-4">
+                <div class="product-card h-100">
+                    <div class="product-image">
+                        {% if product.images %}
+                        <img src="{{ product.images }}" alt="{{ product.name|title }}"
+                            class="img-fluid product-image-main" data-src="{{ product.images }}" loading="lazy">
+                        {% else %}
+                        <div class="no-image-placeholder">
+                            <i class="fas fa-image"></i>
+                            <span>No Image</span>
+                        </div>
+                        {% endif %}
+                    </div>
+                    <div class="product-content d-flex flex-column">
+                        <div class="product-header">
+                            <h3 class="product-name">{{ product.name|title }}</h3>
+                            <span class="product-id">#{{ product.uid|default:product.id }}</span>
+                        </div>
+
+                        {% if product.brand %}
+                        <div class="product-brand">
+                            <i class="fas fa-tag"></i>
+                            <span>{{ product.brand|title }}</span>
+                        </div>
+                        {% endif %}
+
+                        <div class="product-offer mt-auto">
+                            <span class="offer-label">Offer Price:</span>
+                            <span class="offer-value">₹{{ product.sell_price }}</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+        {% else %}
+        <div class="row">
+            <div class="col-12">
+                <div class="no-products">
+                    <i class="fas fa-box-open"></i>
+                    <h3>No Products Available</h3>
+                    <p>We're working on adding more products. Please check back soon!</p>
+                </div>
+            </div>
+        </div>
+        {% endif %}
+    </div>
+</section>
+
+{% endblock content %}
+{% block script %}
+<script>
+    // Enhanced product card interactions optimized for mobile
+    document.addEventListener('DOMContentLoaded', function () {
+        const productCards = document.querySelectorAll('.product-card');
+        const isMobile = window.innerWidth <= 768;
+        const isSmallMobile = window.innerWidth <= 480;
+
+        productCards.forEach((card, index) => {
+            // Add staggered entrance animation
+            card.style.animationDelay = `${index * 0.05}s`;
+
+            // Mobile-optimized hover effects
+            if (!isMobile) {
+                // Desktop hover effects
+                card.addEventListener('mouseenter', function () {
+                    const randomTilt = (Math.random() - 0.5) * 0.8;
+                    this.style.transform = `translateY(-5px) rotateY(${randomTilt}deg)`;
+                    this.style.boxShadow = '0 15px 35px rgba(184, 65, 31, 0.12), 0 0 20px rgba(244, 196, 48, 0.08)';
+                });
+
+                card.addEventListener('mouseleave', function () {
+                    this.style.transform = 'translateY(0) rotateY(0deg)';
+                    this.style.boxShadow = '0 10px 30px rgba(0, 0, 0, 0.08)';
+                });
+            } else {
+                // Mobile touch effects
+                card.addEventListener('touchstart', function () {
+                    this.style.transform = 'translateY(-2px)';
+                    this.style.boxShadow = '0 8px 25px rgba(184, 65, 31, 0.1)';
+                });
+
+                card.addEventListener('touchend', function () {
+                    setTimeout(() => {
+                        this.style.transform = 'translateY(0)';
+                        this.style.boxShadow = '0 6px 20px rgba(0, 0, 0, 0.06)';
+                    }, 150);
+                });
+            }
+
+            // Optimized click ripple effect
+            card.addEventListener('click', function (e) {
+                if (isSmallMobile) return; // Skip ripple on very small screens for performance
+
+                const ripple = document.createElement('div');
+                const rect = this.getBoundingClientRect();
+                const x = e.clientX - rect.left;
+                const y = e.clientY - rect.top;
+
+                ripple.style.cssText = `
+                    position: absolute;
+                    border-radius: 50%;
+                    background: rgba(244, 196, 48, 0.3);
+                    transform: scale(0);
+                    animation: ripple 0.6s linear;
+                    left: ${x - 10}px;
+                    top: ${y - 10}px;
+                    width: 20px;
+                    height: 20px;
+                    pointer-events: none;
+                    z-index: 100;
+                `;
+
+                this.appendChild(ripple);
+
+                setTimeout(() => {
+                    if (ripple.parentNode) {
+                        ripple.remove();
+                    }
+                }, 600);
+            });
+        });
+
+        // Optimized image loading with better error handling
+        const productImages = document.querySelectorAll('.product-image-main');
+
+        productImages.forEach((img, index) => {
+            // Add loading state immediately
+            img.style.opacity = '0.8';
+            img.style.transition = 'opacity 0.3s ease, transform 0.3s ease';
+
+            img.addEventListener('error', function () {
+                console.error('Image failed to load:', this.src);
+
+                // Fallback to placeholder
+                this.style.display = 'none';
+                const placeholder = this.parentElement.querySelector('.no-image-placeholder') ||
+                    document.createElement('div');
+                if (!this.parentElement.querySelector('.no-image-placeholder')) {
+                    placeholder.className = 'no-image-placeholder';
+                    placeholder.innerHTML = '<i class="fas fa-image"></i><span>Image unavailable</span>';
+                    this.parentElement.appendChild(placeholder);
+                }
+            });
+
+            img.addEventListener('load', function () {
+                this.style.opacity = '1';
+            });
+
+            // Intersection Observer for lazy loading optimization
+            if ('IntersectionObserver' in window && !isMobile) {
+                const imageObserver = new IntersectionObserver((entries, observer) => {
+                    entries.forEach(entry => {
+                        if (entry.isIntersecting) {
+                            const img = entry.target;
+                            if (img.dataset.src && img.src !== img.dataset.src) {
+                                img.src = img.dataset.src;
+                            }
+                            observer.unobserve(img);
+                        }
+                    });
+                }, {
+                    rootMargin: '50px'
+                });
+
+                imageObserver.observe(img);
+            }
+        });
+
+        // Add optimized CSS for mobile performance
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes ripple {
+                to {
+                    transform: scale(3);
+                    opacity: 0;
+                }
+            }
+            
+            .product-card {
+                will-change: transform;
+                backface-visibility: hidden;
+                transform-style: preserve-3d;
+            }
+
+            @media (max-width: 768px) {
+                /* Disable 3D transforms on mobile for performance */
+                .product-card {
+                    transform-style: flat;
+                }
+                
+                .product-card:hover .product-image {
+                    transform: translateY(-2px) !important;
+                }
+                
+                /* Optimize animations for mobile */
+                .product-card {
+                    transition: transform 0.2s ease, box-shadow 0.2s ease;
+                }
+                
+                .product-image img {
+                    transition: transform 0.2s ease;
+                }
+            }
+
+            @media (max-width: 480px) {
+                /* Minimal effects on small screens */
+                .product-card:hover {
+                    transform: none !important;
+                }
+                
+                .product-card:hover .product-image {
+                    transform: none !important;
+                }
+                
+                .product-card {
+                    transition: box-shadow 0.2s ease;
+                }
+            }
+
+            /* Improve touch targets on mobile */
+            @media (max-width: 768px) {
+                .product-card {
+                    min-height: 280px;
+                    cursor: pointer;
+                }
+                
+                .product-name {
+                    line-height: 1.4;
+                    word-break: break-word;
+                }
+                
+                .offer-value {
+                    min-height: 32px;
+                    display: flex;
+                    align-items: center;
+                    justify-content: center;
+                }
+            }
+
+            /* Loading states */
+            .product-image-main[src=""] {
+                background: linear-gradient(90deg, #f0f0f0 25%, #e0e0e0 50%, #f0f0f0 75%);
+                background-size: 200% 100%;
+                animation: loading-shimmer 1.5s infinite;
+            }
+
+            @keyframes loading-shimmer {
+                0% { background-position: 200% 0; }
+                100% { background-position: -200% 0; }
+            }
+        `;
+        document.head.appendChild(style);
+
+        // Handle window resize for responsive adjustments
+        window.addEventListener('resize', function () {
+            const newIsMobile = window.innerWidth <= 768;
+            if (newIsMobile !== isMobile) {
+                location.reload(); // Simple approach to handle responsive changes
+            }
+        });
+    });
+</script>
+{% endblock script %}

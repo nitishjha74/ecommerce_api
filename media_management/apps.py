@@ -1,0 +1,11 @@
+from django.apps import AppConfig
+
+
+class MediaManagementConfig(AppConfig):
+    default_auto_field = 'django.db.models.BigAutoField'
+    name = 'media_management'
+    verbose_name = 'Media Management'
+    
+    def ready(self):
+        """Import signals when app is ready"""
+        import media_management.signals

@@ -1,0 +1,39 @@
+{% extends 'website/starter.html' %}
+{% load static %}
+{% block page_title %}Gallery{% endblock page_title %}
+{% block css %}
+<link rel="stylesheet" href="{% static 'website/styles/gallery.css' %}" />
+{% endblock css %}
+{% block content %}
+
+<!-- Gallery Heading -->
+<header class="text-center my-5 mar">
+  <h1 class="display-5">Our Gallery</h1>
+  <p class="lead text-muted">A glimpse into our impactful moments</p>
+</header>
+
+<!-- Gallery Content -->
+<!-- Gallery -->
+<div class="container" style="padding-bottom: 40px">
+  <div class="row">
+    {% for gallery in gallery_list %}
+    <div class="col-lg-4 col-md-12 mb-4 mb-lg-0">
+      <div class="gallery-card position-relative mb-4">
+        <img style="max-height: 320px;" src="{{gallery.image}}" class="w-100 shadow-1-strong rounded"
+          alt="{{gallery.title}}" />
+        <div class="gallery-title text-center px-2 py-2 w-100"
+          style="position: absolute; left: 0; bottom: 0; background: rgba(0,0,0,0.55); color: #fff; font-size: 1.05rem; border-radius: 0 0 0.5rem 0.5rem;">
+          {{gallery.title}}
+        </div>
+      </div>
+    </div>
+    {% endfor %}
+  </div>
+</div>
+<!-- Gallery -->
+{% endblock content %}
+{% block script %}
+<script src="{% static 'website/js/gallery.js' %}"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.2.1/jquery.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/fancybox/2.1.5/jquery.fancybox.min.js"></script>
+{% endblock script %}

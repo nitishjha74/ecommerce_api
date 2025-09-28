@@ -1,0 +1,1880 @@
+{% extends 'website/starter.html' %}
+{% load static %}
+{% block page_title %}Commercial, Economic & Social Empowerment{% endblock page_title %}
+{% block content %}
+<!-- Hero Section -->
+<section class="hero-section position-relative overflow-hidden">
+    <!-- Animated Background Elements -->
+    <div class="hero-bg-elements">
+        <div class="floating-shape shape-1"></div>
+        <div class="floating-shape shape-2"></div>
+        <div class="floating-shape shape-3"></div>
+        <div class="floating-shape shape-4"></div>
+        <div class="floating-shape shape-5"></div>
+    </div>
+
+    <!-- Particles Background -->
+    <div class="particles-bg">
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+    </div>
+
+    <!-- Gradient Overlay -->
+    <div class="hero-gradient-overlay"></div>
+
+    <div class="container position-relative z-index-10">
+        <div class="row align-items-center min-vh-100 text-center text-white">
+            <div class="col-lg-12">
+                <div class="hero-content">
+                    <div class="hero-badge mb-4" data-aos="fade-down" data-aos-delay="0">
+                        <span class="badge-text">🌱 Empowering Communities Since 2012</span>
+                    </div>
+
+                    <h1 class="hero-title" data-aos="fade-up" data-aos-delay="200">
+                        <span class="title-line-1">From the <span class="text-gradient">Earth</span>,</span><br />
+                        <span class="title-line-2">for the <span class="text-gradient">Future</span></span>
+                    </h1>
+
+                    <p class="hero-subtitle" data-aos="fade-up" data-aos-delay="400">
+                        <span class="subtitle-highlight">Empowering Prosperity</span>, Rooted in Legacy
+                    </p>
+
+                    <div class="hero-buttons" data-aos="fade-up" data-aos-delay="600">
+                        <a href="#about" class="btn btn-hero-primary">
+                            <span class="btn-text">Let's start</span>
+                            <div class="btn-ripple"></div>
+                        </a>
+                    </div>
+
+                    <div class="hero-stats mt-5" data-aos="fade-up" data-aos-delay="800">
+                        <div class="row text-center">
+                            <div class="col-md-3 col-6 mb-3">
+                                <div class="stat-item">
+                                    <div class="stat-number counter" data-target="500">0</div>
+                                    <div class="stat-label">Communities</div>
+                                </div>
+                            </div>
+                            <div class="col-md-3 col-6 mb-3">
+                                <div class="stat-item">
+                                    <div class="stat-number counter" data-target="10000">0</div>
+                                    <div class="stat-label">Lives Changed</div>
+                                </div>
+                            </div>
+                            <div class="col-md-3 col-6 mb-3">
+                                <div class="stat-item">
+                                    <div class="stat-number counter" data-target="250">0</div>
+                                    <div class="stat-label">Businesses</div>
+                                </div>
+                            </div>
+                            <div class="col-md-3 col-6 mb-3">
+                                <div class="stat-item">
+                                    <div class="stat-number counter" data-target="50">0</div>
+                                    <div class="stat-label">Partners</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scroll Indicator -->
+    <div class="scroll-indicator" data-aos="fade-in" data-aos-delay="1000">
+        <div class="scroll-arrow">
+            <span></span>
+            <span></span>
+            <span></span>
+        </div>
+        <p class="scroll-text">Scroll to explore</p>
+    </div>
+</section>
+
+<style>
+    /* Hero Section Styles */
+    .hero-section {
+        background: linear-gradient(135deg, #001f91 0%, #1a3a7a 25%, #2d4c6b 50%, #b45d00 75%, #d4a574 100%);
+        position: relative;
+        overflow: hidden;
+    }
+
+    .z-index-10 {
+        z-index: 10;
+    }
+
+    /* Background Elements */
+    .hero-bg-elements {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        pointer-events: none;
+    }
+
+    .floating-shape {
+        position: absolute;
+        border-radius: 50%;
+        opacity: 0.1;
+        animation: float 6s ease-in-out infinite;
+    }
+
+    .shape-1 {
+        width: 100px;
+        height: 100px;
+        background: #fff;
+        top: 20%;
+        left: 10%;
+        animation-delay: 0s;
+    }
+
+    .shape-2 {
+        width: 150px;
+        height: 150px;
+        background: #ffeb3b;
+        top: 60%;
+        right: 15%;
+        animation-delay: 2s;
+    }
+
+    .shape-3 {
+        width: 80px;
+        height: 80px;
+        background: #4caf50;
+        top: 40%;
+        left: 80%;
+        animation-delay: 4s;
+    }
+
+    .shape-4 {
+        width: 120px;
+        height: 120px;
+        background: #ff9800;
+        top: 70%;
+        left: 20%;
+        animation-delay: 1s;
+    }
+
+    .shape-5 {
+        width: 90px;
+        height: 90px;
+        background: #e91e63;
+        top: 30%;
+        right: 30%;
+        animation-delay: 3s;
+    }
+
+    /* Particles */
+    .particles-bg {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        pointer-events: none;
+    }
+
+    .particle {
+        position: absolute;
+        width: 4px;
+        height: 4px;
+        background: rgba(255, 255, 255, 0.6);
+        border-radius: 50%;
+        animation: particle-float 8s linear infinite;
+    }
+
+    .particle:nth-child(1) {
+        left: 10%;
+        animation-delay: 0s;
+    }
+
+    .particle:nth-child(2) {
+        left: 20%;
+        animation-delay: 1s;
+    }
+
+    .particle:nth-child(3) {
+        left: 30%;
+        animation-delay: 2s;
+    }
+
+    .particle:nth-child(4) {
+        left: 40%;
+        animation-delay: 3s;
+    }
+
+    .particle:nth-child(5) {
+        left: 60%;
+        animation-delay: 1.5s;
+    }
+
+    .particle:nth-child(6) {
+        left: 70%;
+        animation-delay: 2.5s;
+    }
+
+    .particle:nth-child(7) {
+        left: 80%;
+        animation-delay: 0.5s;
+    }
+
+    .particle:nth-child(8) {
+        left: 90%;
+        animation-delay: 3.5s;
+    }
+
+    /* Hero Badge */
+    .hero-badge {
+        display: inline-block;
+        background: rgba(255, 255, 255, 0.1);
+        backdrop-filter: blur(10px);
+        border: 1px solid rgba(255, 255, 255, 0.2);
+        border-radius: 50px;
+        padding: 8px 24px;
+        animation: glow 2s ease-in-out infinite alternate;
+    }
+
+    .badge-text {
+        font-size: 14px;
+        font-weight: 500;
+        color: #fff;
+    }
+
+    /* Hero Title */
+    .hero-title {
+        font-size: 4rem;
+        font-weight: 800;
+        line-height: 1.2;
+        margin-bottom: 1.5rem;
+    }
+
+    .title-line-1,
+    .title-line-2 {
+        display: inline-block;
+        animation: slideInUp 1s ease-out;
+    }
+
+    .title-line-2 {
+        animation-delay: 0.3s;
+    }
+
+    .text-gradient {
+        background: linear-gradient(45deg, #ffeb3b, #ff9800, #e91e63);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+        animation: gradient-shift 3s ease-in-out infinite alternate;
+    }
+
+    /* Hero Subtitle */
+    .hero-subtitle {
+        font-size: 1.5rem;
+        font-weight: 300;
+        margin-bottom: 2rem;
+        opacity: 0.9;
+    }
+
+    .subtitle-highlight {
+        font-weight: 600;
+        color: #ffeb3b;
+    }
+
+    /* Hero Buttons */
+    .hero-buttons {
+        margin-bottom: 3rem;
+    }
+
+    .btn-hero-primary {
+        background: linear-gradient(45deg, #ff6b35, #f7931e);
+        color: white;
+        border: none;
+        padding: 15px 30px;
+        font-size: 1.1rem;
+        font-weight: 600;
+        border-radius: 50px;
+        position: relative;
+        overflow: hidden;
+        transition: all 0.3s ease;
+        box-shadow: 0 8px 25px rgba(255, 107, 53, 0.3);
+    }
+
+    .btn-hero-primary:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 12px 35px rgba(255, 107, 53, 0.4);
+        color: white;
+    }
+
+    .btn-hero-secondary {
+        background: transparent;
+        color: white;
+        border: 2px solid rgba(255, 255, 255, 0.3);
+        padding: 13px 28px;
+        font-size: 1.1rem;
+        font-weight: 500;
+        border-radius: 50px;
+        transition: all 0.3s ease;
+        backdrop-filter: blur(10px);
+    }
+
+    .btn-hero-secondary:hover {
+        background: rgba(255, 255, 255, 0.1);
+        border-color: rgba(255, 255, 255, 0.5);
+        transform: translateY(-2px);
+        color: white;
+    }
+
+    /* Button Ripple Effect */
+    .btn-ripple {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        width: 0;
+        height: 0;
+        border-radius: 50%;
+        background: rgba(255, 255, 255, 0.3);
+        transform: translate(-50%, -50%);
+        transition: all 0.6s ease;
+    }
+
+    .btn-hero-primary:active .btn-ripple {
+        width: 300px;
+        height: 300px;
+    }
+
+    /* Hero Stats */
+    .hero-stats {
+        background: rgba(255, 255, 255, 0.05);
+        backdrop-filter: blur(20px);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        border-radius: 20px;
+        padding: 30px;
+        margin-top: 3rem;
+    }
+
+    .stat-item {
+        padding: 10px;
+    }
+
+    .stat-number {
+        font-size: 2.5rem;
+        font-weight: 800;
+        color: #ffeb3b;
+        margin-bottom: 5px;
+    }
+
+    .stat-label {
+        font-size: 0.9rem;
+        opacity: 0.8;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+    }
+
+    /* Scroll Indicator */
+    .scroll-indicator {
+        position: absolute;
+        bottom: 30px;
+        left: 50%;
+        transform: translateX(-50%);
+        text-align: center;
+        color: white;
+        opacity: 0.7;
+    }
+
+    .scroll-arrow {
+        width: 30px;
+        height: 50px;
+        border: 2px solid rgba(255, 255, 255, 0.5);
+        border-radius: 25px;
+        position: relative;
+        margin: 0 auto 10px;
+    }
+
+    .scroll-arrow span {
+        position: absolute;
+        top: 8px;
+        left: 50%;
+        width: 6px;
+        height: 6px;
+        margin-left: -3px;
+        background: white;
+        border-radius: 50%;
+        animation: scroll-down 2s infinite;
+    }
+
+    .scroll-arrow span:nth-child(2) {
+        animation-delay: 0.3s;
+    }
+
+    .scroll-arrow span:nth-child(3) {
+        animation-delay: 0.6s;
+    }
+
+    .scroll-text {
+        font-size: 0.8rem;
+        margin: 0;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+    }
+
+    /* Gradient Overlay */
+    .hero-gradient-overlay {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: radial-gradient(circle at center, transparent 0%, rgba(0, 31, 145, 0.3) 100%);
+        pointer-events: none;
+    }
+
+    /* Animations */
+    @keyframes float {
+
+        0%,
+        100% {
+            transform: translateY(0px) rotate(0deg);
+        }
+
+        50% {
+            transform: translateY(-20px) rotate(180deg);
+        }
+    }
+
+    @keyframes particle-float {
+        0% {
+            transform: translateY(100vh) rotate(0deg);
+            opacity: 0;
+        }
+
+        10% {
+            opacity: 1;
+        }
+
+        90% {
+            opacity: 1;
+        }
+
+        100% {
+            transform: translateY(-100px) rotate(360deg);
+            opacity: 0;
+        }
+    }
+
+    @keyframes glow {
+        0% {
+            box-shadow: 0 0 20px rgba(255, 255, 255, 0.2);
+        }
+
+        100% {
+            box-shadow: 0 0 30px rgba(255, 255, 255, 0.4);
+        }
+    }
+
+    @keyframes slideInUp {
+        0% {
+            transform: translateY(50px);
+            opacity: 0;
+        }
+
+        100% {
+            transform: translateY(0);
+            opacity: 1;
+        }
+    }
+
+    @keyframes gradient-shift {
+        0% {
+            filter: hue-rotate(0deg);
+        }
+
+        100% {
+            filter: hue-rotate(90deg);
+        }
+    }
+
+    @keyframes scroll-down {
+        0% {
+            opacity: 0;
+            transform: translateY(0);
+        }
+
+        50% {
+            opacity: 1;
+        }
+
+        100% {
+            opacity: 0;
+            transform: translateY(20px);
+        }
+    }
+
+    /* Responsive Design */
+    @media (max-width: 768px) {
+        .hero-title {
+            font-size: 2.5rem;
+        }
+
+        .hero-subtitle {
+            font-size: 1.2rem;
+        }
+
+        .btn-hero-primary,
+        .btn-hero-secondary {
+            padding: 12px 25px;
+            font-size: 1rem;
+            margin-bottom: 15px;
+            display: block;
+            width: 100%;
+            max-width: 300px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .hero-stats {
+            padding: 20px;
+            margin-top: 2rem;
+        }
+
+        .stat-number {
+            font-size: 2rem;
+        }
+
+        .floating-shape {
+            display: none;
+        }
+    }
+
+    @media (max-width: 576px) {
+        .hero-title {
+            font-size: 2rem;
+        }
+
+        .hero-subtitle {
+            font-size: 1.1rem;
+        }
+    }
+</style>
+
+<script>
+    // Counter Animation
+    document.addEventListener('DOMContentLoaded', function () {
+        const counters = document.querySelectorAll('.counter');
+        const options = {
+            threshold: 0.5,
+            rootMargin: '0px 0px -100px 0px'
+        };
+
+        const observer = new IntersectionObserver(function (entries) {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    const counter = entry.target;
+                    const target = parseInt(counter.getAttribute('data-target'));
+                    const increment = target / 100;
+                    let current = 0;
+
+                    const timer = setInterval(() => {
+                        current += increment;
+                        if (current >= target) {
+                            counter.textContent = target + '+';
+                            clearInterval(timer);
+                        } else {
+                            counter.textContent = Math.floor(current);
+                        }
+                    }, 20);
+
+                    observer.unobserve(counter);
+                }
+            });
+        }, options);
+
+        counters.forEach(counter => {
+            observer.observe(counter);
+        });
+
+        // Smooth scroll for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+    });
+</script>
+
+<!-- -- Services section -->
+<section class="about__v4 section" id="about" style="background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);">
+    <div class="container" style="padding: 0px 20px">
+        <div class="row">
+            <div class="col-md-6 order-md-2">
+                <div class="row justify-content-end">
+                    <div class="col-md-11 mb-4 mb-md-0">
+                        <span class="subtitle text-uppercase mb-3" data-aos="fade-up" data-aos-delay="0"
+                            style="color: #b45d00; font-weight: 600;">About
+                            BHUMIPUTRA</span>
+                        <h2 class="mb-4" data-aos="fade-up" data-aos-delay="100"
+                            style="color: #001f91; font-weight: 700;">
+                            Building Stronger Communities Through Comprehensive
+                            Empowerment
+                        </h2>
+                        <div data-aos="fade-up" data-aos-delay="200">
+                            <p style="color: #495057; line-height: 1.7;">
+                                Founded with the vision of creating lasting positive change,
+                                BHUMIPUTRA is a pioneering organization dedicated to
+                                comprehensive community empowerment through commercial,
+                                economic, and social development initiatives.
+                            </p>
+                            <p style="color: #495057; line-height: 1.7;">
+                                Our integrated approach ensures sustainable growth by
+                                addressing the multifaceted needs of communities, creating
+                                pathways for economic independence, and fostering social
+                                cohesion that empowers individuals and families to thrive.
+                            </p>
+                        </div>
+                        <h4 class="small fw-bold mt-4 mb-3" data-aos="fade-up" data-aos-delay="300"
+                            style="color: #b45d00;">
+                            Our Core Values
+                        </h4>
+                        <ul class="d-flex flex-row flex-wrap list-unstyled gap-3 features" data-aos="fade-up"
+                            data-aos-delay="400">
+                            <li class="d-flex align-items-center gap-2">
+                                <span class="icon rounded-circle text-center"
+                                    style="background: #001f91; color: white; width: 30px; height: 30px; display: flex; align-items: center; justify-content: center;"><i
+                                        class="bi bi-check"></i></span><span class="text"
+                                    style="color: #495057; font-weight: 500;">Innovation</span>
+                            </li>
+                            <li class="d-flex align-items-center gap-2">
+                                <span class="icon rounded-circle text-center"
+                                    style="background: #28a745; color: white; width: 30px; height: 30px; display: flex; align-items: center; justify-content: center;"><i
+                                        class="bi bi-check"></i></span><span class="text"
+                                    style="color: #495057; font-weight: 500;">Sustainability</span>
+                            </li>
+                            <li class="d-flex align-items-center gap-2">
+                                <span class="icon rounded-circle text-center"
+                                    style="background: #b45d00; color: white; width: 30px; height: 30px; display: flex; align-items: center; justify-content: center;"><i
+                                        class="bi bi-check"></i></span><span class="text"
+                                    style="color: #495057; font-weight: 500;">Community-Centric</span>
+                            </li>
+                            <li class="d-flex align-items-center gap-2">
+                                <span class="icon rounded-circle text-center"
+                                    style="background: #007bff; color: white; width: 30px; height: 30px; display: flex; align-items: center; justify-content: center;"><i
+                                        class="bi bi-check"></i></span><span class="text"
+                                    style="color: #495057; font-weight: 500;">Transparency</span>
+                            </li>
+                            <li class="d-flex align-items-center gap-2">
+                                <span class="icon rounded-circle text-center"
+                                    style="background: #dc3545; color: white; width: 30px; height: 30px; display: flex; align-items: center; justify-content: center;"><i
+                                        class="bi bi-check"></i> </span><span class="text"
+                                    style="color: #495057; font-weight: 500;">Empowerment</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-6">
+                <div class="img-wrap position-relative">
+                    <img class="img-fluid rounded-4"
+                        src="{% static 'website/images/bhumiputra-big-logo-copressed.png' %}" loading="lazy"
+                        alt="Community Empowerment" data-aos="fade-up" data-aos-delay="0" />
+                    <div class="mission-statement p-4 rounded-4 d-flex gap-4" data-aos="fade-up" data-aos-delay="100"
+                        style="background: linear-gradient(135deg, #982b00 0%, #b45d00 100%); color: white; box-shadow: 0 10px 30px rgba(152, 43, 0, 0.4);">
+                        <div class="mission-icon text-center rounded-circle"
+                            style="background: rgba(255, 255, 255, 0.2); width: 50px; height: 50px; display: flex; align-items: center; justify-content: center; min-width: 50px;">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" style="color: #ffeb3b"
+                                fill="currentColor" class="bi bi-lightbulb" viewBox="0 0 16 16">
+                                <path
+                                    d="M2 6a6 6 0 1 1 10.174 4.31c-.203.196-.359.4-.453.619l-.762 1.769A.5.5 0 0 1 10.5 13a.5.5 0 0 1 0 1 .5.5 0 0 1 0 1l-.224.447a1 1 0 0 1-.894.553H6.618a1 1 0 0 1-.894-.553L5.5 15a.5.5 0 0 1 0-1 .5.5 0 0 1 0-1 .5.5 0 0 1-.46-.302l-.761-1.77a2 2 0 0 0-.453-.618A5.98 5.98 0 0 1 2 6m6-5a5 5 0 0 0-3.479 8.592c.263.254.514.564.676.941L5.83 12h4.342l.632-1.467c.162-.377.413-.687.676-.941A5 5 0 0 0 8 1" />
+                            </svg>
+                        </div>
+                        <div>
+                            <h3 class="text-uppercase fw-bold" style="color: #ffeb3b; font-size: 1.2rem;">Mission
+                                Statement</h3>
+                            <p class="fs-5 mb-0" style="color: rgba(255, 255, 255, 0.95); line-height: 1.6;">
+                                To empower communities through integrated commercial,
+                                economic, and social development initiatives that create
+                                sustainable pathways to prosperity.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ---- -->
+
+<section class="section services__v3" id="services" style="background: #f8f9fa;">
+    <div class="container">
+        <div class="row mb-5">
+            <div class="col-md-8 mx-auto text-center">
+                <span class="subtitle text-uppercase mb-3" data-aos="fade-up" data-aos-delay="0"
+                    style="color: #b45d00; font-weight: 600;">Our Empowerment
+                    Areas</span>
+                <h2 class="mb-3" data-aos="fade-up" data-aos-delay="100" style="color: #001f91; font-weight: 700;">
+                    Comprehensive Solutions for Holistic Community Development
+                </h2>
+            </div>
+        </div>
+        <div class="row g-4">
+            <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="0">
+                <div class="service-card p-4 rounded-4 h-100"
+                    style="background: linear-gradient(135deg, #fff 0%, #f8f9fa 100%); border: 2px solid #e9ecef; box-shadow: 0 8px 25px rgba(0, 31, 145, 0.1); transition: all 0.3s ease;">
+                    <div>
+                        <span class="mb-4" style="color: #001f91;">
+                            <i class="fas fa-building fs-2"></i>
+                        </span>
+                        <h3 class="fs-5 mb-3" style="color: #001f91; font-weight: 600;">Commercial Development</h3>
+                        <p class="mb-4" style="color: #495057; line-height: 1.6;">
+                            Supporting businesses and entrepreneurs with resources,
+                            mentorship, and strategic guidance for sustainable growth and
+                            market expansion.
+                        </p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="200">
+                <div class="service-card p-4 rounded-4 h-100"
+                    style="background: linear-gradient(135deg, #fff 0%, #f8f9fa 100%); border: 2px solid #e9ecef; box-shadow: 0 8px 25px rgba(180, 93, 0, 0.1); transition: all 0.3s ease;">
+                    <div>
+                        <span class="mb-4" style="color: #b45d00;">
+                            <i class="fas fa-chart-line fs-2"></i>
+                        </span>
+                        <h3 class="fs-5 mb-3" style="color: #b45d00; font-weight: 600;">Economic Empowerment</h3>
+                        <p class="mb-4" style="color: #495057; line-height: 1.6;">
+                            Creating pathways to financial independence through skill
+                            development, job creation, and sustainable economic
+                            opportunities.
+                        </p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="300">
+                <div class="service-card p-4 rounded-4 h-100"
+                    style="background: linear-gradient(135deg, #fff 0%, #f8f9fa 100%); border: 2px solid #e9ecef; box-shadow: 0 8px 25px rgba(40, 167, 69, 0.1); transition: all 0.3s ease;">
+                    <div>
+                        <span class="mb-4" style="color: #28a745;">
+                            <i class="fas fa-users fs-2"></i>
+                        </span>
+                        <h3 class="fs-5 mb-3" style="color: #28a745; font-weight: 600;">Social Impact</h3>
+                        <p class="mb-4" style="color: #495057; line-height: 1.6;">
+                            Building stronger communities through social programs,
+                            education initiatives, and comprehensive community engagement
+                            strategies.
+                        </p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="400">
+                <div class="service-card p-4 rounded-4 h-100"
+                    style="background: linear-gradient(135deg, #fff 0%, #f8f9fa 100%); border: 2px solid #e9ecef; box-shadow: 0 8px 25px rgba(0, 123, 255, 0.1); transition: all 0.3s ease;">
+                    <div>
+                        <span class="mb-4" style="color: #007bff;">
+                            <i class="fas fa-graduation-cap fs-2"></i>
+                        </span>
+                        <h3 class="fs-5 mb-3" style="color: #007bff; font-weight: 600;">Skill Development</h3>
+                        <p class="mb-4" style="color: #495057; line-height: 1.6;">
+                            Comprehensive training programs designed to enhance
+                            capabilities and create meaningful employment opportunities in
+                            growing sectors.
+                        </p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="500">
+                <div class="service-card p-4 rounded-4 h-100"
+                    style="background: linear-gradient(135deg, #982b00 0%, #b45d00 100%); border: 2px solid #982b00; box-shadow: 0 8px 25px rgba(152, 43, 0, 0.3); transition: all 0.3s ease;">
+                    <div>
+                        <span class="mb-4" style="color: white;">
+                            <i class="fas fa-handshake fs-2"></i>
+                        </span>
+                        <h3 class="fs-5 mb-3" style="color: white; font-weight: 600;">Partnership Programs</h3>
+                        <p class="mb-4" style="color: rgba(255, 255, 255, 0.9); line-height: 1.6;">
+                            Collaborative initiatives with organizations to amplify impact
+                            and reach more communities through strategic partnerships.
+                        </p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="600">
+                <div class="service-card p-4 rounded-4 h-100"
+                    style="background: linear-gradient(135deg, #fff 0%, #f8f9fa 100%); border: 2px solid #e9ecef; box-shadow: 0 8px 25px rgba(40, 167, 69, 0.1); transition: all 0.3s ease;">
+                    <div>
+                        <span class="mb-4" style="color: #28a745;">
+                            <i class="fas fa-seedling fs-2"></i>
+                        </span>
+                        <h3 class="fs-5 mb-3" style="color: #28a745; font-weight: 600;">Sustainable Growth</h3>
+                        <p class="mb-4" style="color: #495057; line-height: 1.6;">
+                            Long-term strategies for environmental and economic
+                            sustainability in all our empowerment initiatives and
+                            community programs.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Business Plan Section -->
+<section class="business-plan-section py-5" style="background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);">
+    <div class="container">
+        <div class="text-center mb-5">
+            <h2 class="cta-title" style="color: #982b00; font-weight: 700; margin-bottom: 1rem;">
+                BUSINESS PLAN</h2>
+            <p class="cta-subtitle" style="color: #6c757d; font-size: 1.2rem; margin-bottom: 2rem;">
+                Join us in creating lasting positive change through economic and
+                social empowerment
+            </p>
+        </div>
+
+        <!-- PDF Grid -->
+        <div class="row g-4 justify-content-center">
+            <!-- Bengali Business Plan -->
+            {% for document in business_documents %}
+            <div class="col-md-6 col-lg-5" data-aos="fade-up" data-aos-delay="0">
+                <div class="business-pdf-card">
+                    <div class="pdf-card-body">
+                        <!-- PDF Icon -->
+                        <div class="pdf-icon-container">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="60" height="60" viewBox="0 0 24 24"
+                                fill="none" stroke="white" stroke-width="2" stroke-linecap="round"
+                                stroke-linejoin="round" class="pdf-icon">
+                                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+                                <polyline points="14,2 14,8 20,8" />
+                                <line x1="16" y1="13" x2="8" y2="13" />
+                                <line x1="16" y1="17" x2="8" y2="17" />
+                                <polyline points="10,9 9,9 8,9" />
+                            </svg>
+                        </div>
+
+                        <!-- PDF Title -->
+                        <h3 class="pdf-title">{{document.title}}</h3>
+
+                        <!-- PDF Description -->
+                        <p class="pdf-description">{{document.description}}</p>
+
+                        <!-- PDF Info -->
+                        <div class="pdf-info">
+                            <div class="pdf-size">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24"
+                                    fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                    stroke-linejoin="round" class="me-2">
+                                    <ellipse cx="12" cy="5" rx="9" ry="3" />
+                                    <path d="M5 12c0 1.66 3.13 3 7 3s7-1.34 7-3" />
+                                    <path d="M5 17c0 1.66 3.13 3 7 3s7-1.34 7-3" />
+                                    <path d="M5 5v12" />
+                                </svg>
+                                Size: {{document.size}}
+                            </div>
+                        </div>
+
+                        <!-- Action Buttons -->
+                        <div class="pdf-actions">
+                            <a href="{{document.url}}" target="_blank" class="pdf-btn view-btn">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24"
+                                    fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                    stroke-linejoin="round">
+                                    <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z" />
+                                    <circle cx="12" cy="12" r="3" />
+                                </svg>
+                                View
+                            </a>
+                            <a href="{{document.url}}" download="{{document.fileName}}" class="pdf-btn download-btn">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24"
+                                    fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                    stroke-linejoin="round">
+                                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                                    <polyline points="7,10 12,15 17,10" />
+                                    <line x1="12" y1="15" x2="12" y2="3" />
+                                </svg>
+                                Download
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+
+        <!-- Call to Action -->
+        <div class="text-center mt-5" data-aos="fade-up" data-aos-delay="400">
+            <div class="cta-box">
+                <h3 class="cta-title">Ready to Start Your Business Journey?</h3>
+                <p class="cta-subtitle">
+                    Join us in creating lasting positive change through economic and social empowerment
+                </p>
+                <a href="#contact" class="btn-golden">Get Started Today</a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="section testimonials__v2" id="testimonials">
+    <div class="container">
+        <div class="row mb-5">
+            <div class="col-lg-5 mx-auto text-center" style="border-color: #b45d00 !important">
+                <span class="subtitle text-uppercase mb-3" data-aos="fade-up" data-aos-delay="0"
+                    style="color: #b45d00; font-weight: 600;">Testimonials</span>
+                <h2 class="mb-3" data-aos="fade-up" data-aos-delay="100" style="color: #001f91; font-weight: 700;">
+                    What People Are Saying
+                </h2>
+                <p data-aos="fade-up" data-aos-delay="200" style="color: #495057;">
+                    Real Stories of Transformation and Success from Our Community
+                    Members
+                </p>
+            </div>
+        </div>
+        <div class="row g-4" data-masonry='{"percentPosition": true }'>
+            <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="0">
+                <div class="testimonial rounded-4 p-4"
+                    style="border: 2px solid #b45d00; background: linear-gradient(135deg, #fff 0%, #f8f9fa 100%); box-shadow: 0 8px 25px rgba(180, 93, 0, 0.1);">
+                    <blockquote class="mb-3" style="color: #495057; font-style: italic; line-height: 1.6;">
+                        &ldquo; BHUMIPUTRA helped our village people start small businesses. Their guidance and support
+                        made it easier to earn money. Now many families have better income and living conditions.
+                        &rdquo;
+                    </blockquote>
+                    <div class="testimonial-author d-flex gap-3 align-items-center">
+                        <div class="lh-base">
+                            <strong class="d-block" style="color: #b45d00; font-weight: 600;">- Ruma Chatterjee</strong>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="100">
+                <div class="testimonial rounded-4 p-4"
+                    style="border: 2px solid #001f91; background: linear-gradient(135deg, #fff 0%, #f8f9fa 100%); box-shadow: 0 8px 25px rgba(0, 31, 145, 0.1);">
+                    <blockquote class="mb-3" style="color: #495057; font-style: italic; line-height: 1.6;">
+                        &ldquo; I learned new skills from BHUMIPUTRA programs and started my own tailoring shop. Their
+                        training helped me become independent and support my family better. Very grateful for their
+                        help. &rdquo;
+                    </blockquote>
+                    <div class="testimonial-author d-flex gap-3 align-items-center">
+                        <div class="lh-base">
+                            <strong class="d-block" style="color: #001f91; font-weight: 600;">- Amit
+                                Bhattacharya</strong>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="200">
+                <div class="testimonial rounded-4 p-4"
+                    style="border: 2px solid #28a745; background: linear-gradient(135deg, #fff 0%, #f8f9fa 100%); box-shadow: 0 8px 25px rgba(40, 167, 69, 0.1);">
+                    <blockquote class="mb-3" style="color: #495057; font-style: italic; line-height: 1.6;">
+                        &ldquo; BHUMIPUTRA gave our children books and study materials for free. My daughter can now
+                        read and write properly. This program changed our family's future completely. &rdquo;
+                    </blockquote>
+                    <div class="testimonial-author d-flex gap-3 align-items-center">
+                        <div class="lh-base">
+                            <strong class="d-block" style="color: #28a745; font-weight: 600;">- Sunita Das</strong>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="300">
+                <div class="testimonial rounded-4 p-4"
+                    style="border: 2px solid #007bff; background: linear-gradient(135deg, #fff 0%, #f8f9fa 100%); box-shadow: 0 8px 25px rgba(0, 123, 255, 0.1);">
+                    <blockquote class="mb-3" style="color: #495057; font-style: italic; line-height: 1.6;">
+                        &ldquo; Working with BHUMIPUTRA helped our organization reach more villages. Together we brought
+                        medical camps and clean water projects to remote areas. Their partnership approach works very
+                        well. &rdquo;
+                    </blockquote>
+                    <div class="testimonial-author d-flex gap-3 align-items-center">
+                        <div class="lh-base">
+                            <strong class="d-block" style="color: #007bff; font-weight: 600;">- Subhash Ghosh</strong>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="400">
+                <div class="testimonial rounded-4 p-4"
+                    style="border: 2px solid #982b00; background: linear-gradient(135deg, #982b00 0%, #b45d00 100%); box-shadow: 0 8px 25px rgba(152, 43, 0, 0.3);">
+                    <blockquote class="mb-3"
+                        style="color: rgba(255, 255, 255, 0.95); font-style: italic; line-height: 1.6;">
+                        &ldquo; BHUMIPUTRA taught us how to grow crops without harmful chemicals. Our vegetables are
+                        healthier now and we earn more money selling them in local markets. Environment also remains
+                        clean. &rdquo;
+                    </blockquote>
+                    <div class="testimonial-author d-flex gap-3 align-items-center">
+                        <div class="lh-base">
+                            <strong class="d-block" style="color: #ffeb3b; font-weight: 600;">- Priya Banerjee</strong>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="500">
+                <div class="testimonial rounded-4 p-4"
+                    style="border: 2px solid #6f42c1; background: linear-gradient(135deg, #fff 0%, #f8f9fa 100%); box-shadow: 0 8px 25px rgba(111, 66, 193, 0.1);">
+                    <blockquote class="mb-3" style="color: #495057; font-style: italic; line-height: 1.6;">
+                        &ldquo; Our local market improved a lot after BHUMIPUTRA helped us organize better. More
+                        customers come now and vendors earn good profit. Management became easier with their guidance
+                        and support system. &rdquo;
+                    </blockquote>
+                    <div class="testimonial-author d-flex gap-3 align-items-center">
+                        <div class="lh-base">
+                            <strong class="d-block" style="color: #6f42c1; font-weight: 600;">- Rajesh Sarkar</strong>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<hr />
+
+<section class="bg-light py-5" style="background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%) !important;">
+    <div class="container">
+        <div class="text-center mb-5">
+            <span class="text-primary fw-semibold" style="color: #b45d00 !important; font-weight: 600;">FAQ</span>
+            <h2 class="faq-title mb-3" style="color: #001f91; font-weight: 700;">Frequently Asked Questions</h2>
+            <p class="text-muted" style="color: #495057 !important;">
+                Find answers to common questions about BHUMIPUTRA and our community
+                empowerment initiatives.
+            </p>
+        </div>
+
+        <div class="row">
+            <div class="col-lg-6 mb-4">
+                <div class="accordion" id="faqAccordionLeft">
+                    <div class="accordion-item"
+                        style="border: 2px solid #e9ecef; margin-bottom: 10px; border-radius: 10px; overflow: hidden;">
+                        <h2 class="accordion-header" id="headingOne">
+                            <button class="accordion-button" type="button" data-bs-toggle="collapse"
+                                data-bs-target="#collapseOne"
+                                style="background: linear-gradient(135deg, #001f91 0%, #1a3a7a 100%); color: white; font-weight: 600;">
+                                Why should I partner with Bhumiputra?
+                            </button>
+                        </h2>
+                        <div id="collapseOne" class="accordion-collapse collapse show"
+                            data-bs-parent="#faqAccordionLeft">
+                            <div class="accordion-body" style="background: #f8f9fa; color: #495057; line-height: 1.6;">
+                                Partnering with Bhumiputra offers multiple benefits. Earn rewards every time you shop
+                                essential products. Build and expand your network by referring friends and family,
+                                increasing your income potential. Receive cash vouchers and commissions on every
+                                referral and repurchase made within your network. Enjoy exclusive meet-ups where you can
+                                learn, connect, and celebrate success with fellow members. The program also provides
+                                regular support and training to help you maximize your earnings. With income potential
+                                up to 23 levels deep, Bhumiputra empowers you to grow financially while being part of a
+                                supportive community focused on shared success.
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="accordion-item"
+                        style="border: 2px solid #e9ecef; margin-bottom: 10px; border-radius: 10px; overflow: hidden;">
+                        <h2 class="accordion-header" id="headingTwo">
+                            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+                                data-bs-target="#collapseTwo"
+                                style="background: linear-gradient(135deg, #982b00 0%, #b45d00 100%); color: white; font-weight: 600;">
+                                How does referral income work in Bhumiputra?
+                            </button>
+                        </h2>
+                        <div id="collapseTwo" class="accordion-collapse collapse" data-bs-parent="#faqAccordionLeft">
+                            <div class="accordion-body" style="background: #f8f9fa; color: #495057; line-height: 1.6;">
+                                Referral income in Bhumiputra works by inviting friends and family to join and shop. You
+                                earn commissions on their purchases and repurchases, with income extending up to 23
+                                levels deep in your network, allowing you to build a sustainable and growing source of
+                                earnings.
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="accordion-item"
+                        style="border: 2px solid #e9ecef; margin-bottom: 10px; border-radius: 10px; overflow: hidden;">
+                        <h2 class="accordion-header" id="headingThree">
+                            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+                                data-bs-target="#collapseThree"
+                                style="background: linear-gradient(135deg, #28a745 0%, #20c997 100%); color: white; font-weight: 600;">
+                                Are there community events or meet-ups for members?
+                            </button>
+                        </h2>
+                        <div id="collapseThree" class="accordion-collapse collapse" data-bs-parent="#faqAccordionLeft">
+                            <div class="accordion-body" style="background: #f8f9fa; color: #495057; line-height: 1.6;">
+                                Yes, Bhumiputra organizes exclusive community events and meet-ups at district and state
+                                levels. These gatherings provide members opportunities to connect, learn, receive
+                                recognition, and celebrate their personal and network growth within the community.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-lg-6 mb-4">
+                <div class="accordion" id="faqAccordionRight">
+                    <div class="accordion-item"
+                        style="border: 2px solid #e9ecef; margin-bottom: 10px; border-radius: 10px; overflow: hidden;">
+                        <h2 class="accordion-header" id="headingFour">
+                            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+                                data-bs-target="#collapseFour"
+                                style="background: linear-gradient(135deg, #007bff 0%, #0056b3 100%); color: white; font-weight: 600;">
+                                What support does Bhumiputra provide members?
+                            </button>
+                        </h2>
+                        <div id="collapseFour" class="accordion-collapse collapse" data-bs-parent="#faqAccordionRight">
+                            <div class="accordion-body" style="background: #f8f9fa; color: #495057; line-height: 1.6;">
+                                Members receive continuous training, leadership programs, and community meet-ups. This
+                                support helps members grow their skills, expand networks, and maximize their earnings
+                                sustainably.
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="accordion-item"
+                        style="border: 2px solid #e9ecef; margin-bottom: 10px; border-radius: 10px; overflow: hidden;">
+                        <h2 class="accordion-header" id="headingFive">
+                            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+                                data-bs-target="#collapseFive"
+                                style="background: linear-gradient(135deg, #982b00 0%, #dc3545 100%); color: white; font-weight: 600;">
+                                What products can I buy to earn rewards?
+                            </button>
+                        </h2>
+                        <div id="collapseFive" class="accordion-collapse collapse" data-bs-parent="#faqAccordionRight">
+                            <div class="accordion-body" style="background: #f8f9fa; color: #495057; line-height: 1.6;">
+                                You can buy essential household goods, groceries, and Ayurvedic wellness items. All
+                                eligible product purchases qualify you for rewards, commissions, and incentives in the
+                                Bhumiputra program.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="hero-image">
+    <div class="hero-overlay">
+        <h1 class="display-4 fw-bold text-shadow">
+            How TO JOIN <span class="text-warning">BHUMIPUTRA ?</span>
+        </h1>
+        <div class="d-flex align-items-center justify-content-center">
+            <p class="lead fw-medium text-shadow" style="width: 75%">
+                To join Bhumiputra, you cannot sign up directly. You must contact an admin or an existing member on the
+                platform. Joining offers many benefits: earn rewards on essential product purchases, expand income by
+                referrals up to 23 levels deep, receive cash vouchers, get regular support and training, and participate
+                in exclusive meet-ups to learn and celebrate success. The program promotes ethical business practices
+                and creates long-term wealth opportunities, empowering members financially within a supportive community
+                focused on shared growth and success.
+            </p>
+        </div>
+    </div>
+</section>
+
+<section class="values-section py-5" style="background: linear-gradient(135deg, #e9ecef 0%, #f8f9fa 100%);">
+    <div class="container">
+        <div class="row">
+            <div class="col-12 text-center mb-5">
+                <h2 class="section-title" style="color: #001f91; font-weight: 700;">Future Plans & Growth Strategy</h2>
+                <p class="section-subtitle" style="color: #495057;">
+                    The principles that guide our empowerment initiatives
+                </p>
+            </div>
+        </div>
+        <div class="row g-4">
+            <div class="col-lg-3 col-md-6 col-sm-12">
+                <div class="value-card"
+                    style="background: linear-gradient(135deg, #fff 0%, #f8f9fa 100%); border: 2px solid #e9ecef; border-radius: 15px; padding: 30px; text-align: center; box-shadow: 0 8px 25px rgba(0, 31, 145, 0.1); transition: all 0.3s ease;">
+                    <div class="value-icon"
+                        style="background: linear-gradient(135deg, #001f91 0%, #1a3a7a 100%); width: 60px; height: 60px; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 20px; color: white;">
+                        <i class="fas fa-heart"></i>
+                    </div>
+                    <h4 style="color: #001f91; font-weight: 600; margin-bottom: 15px;">Product Expansion</h4>
+                    <p style="color: #495057; line-height: 1.6;">
+                        Introducing more diverse and niche categories to meet evolving consumer needs while maintaining
+                        quality and affordability.
+                    </p>
+                </div>
+            </div>
+            <div class="col-lg-3 col-md-6 col-sm-12">
+                <div class="value-card"
+                    style="background: linear-gradient(135deg, #982b00 0%, #b45d00 100%); border: 2px solid #982b00; border-radius: 15px; padding: 30px; text-align: center; box-shadow: 0 8px 25px rgba(152, 43, 0, 0.3); transition: all 0.3s ease;">
+                    <div class="value-icon"
+                        style="background: rgba(255, 255, 255, 0.2); width: 60px; height: 60px; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 20px; color: white; backdrop-filter: blur(10px);">
+                        <i class="fas fa-hands-helping"></i>
+                    </div>
+                    <h4 style="color: white; font-weight: 600; margin-bottom: 15px;">Technology</h4>
+                    <p style="color: rgba(255, 255, 255, 0.9); line-height: 1.6;">
+                        Launching a user-friendly app and enhanced digital platform for seamless shopping, tracking, and
+                        commission management.
+                    </p>
+                </div>
+            </div>
+            <div class="col-lg-3 col-md-6 col-sm-12">
+                <div class="value-card"
+                    style="background: linear-gradient(135deg, #fff 0%, #f8f9fa 100%); border: 2px solid #e9ecef; border-radius: 15px; padding: 30px; text-align: center; box-shadow: 0 8px 25px rgba(40, 167, 69, 0.1); transition: all 0.3s ease;">
+                    <div class="value-icon"
+                        style="background: linear-gradient(135deg, #28a745 0%, #20c997 100%); width: 60px; height: 60px; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 20px; color: white;">
+                        <i class="fas fa-lightbulb"></i>
+                    </div>
+                    <h4 style="color: #28a745; font-weight: 600; margin-bottom: 15px;">National Network</h4>
+                    <p style="color: #495057; line-height: 1.6;">
+                        Strengthening regional and state-level hubs with regular meet-ups, workshops, and motivational
+                        events for members' empowerment.
+                    </p>
+                </div>
+            </div>
+            <div class="col-lg-3 col-md-6 col-sm-12">
+                <div class="value-card"
+                    style="background: linear-gradient(135deg, #fff 0%, #f8f9fa 100%); border: 2px solid #e9ecef; border-radius: 15px; padding: 30px; text-align: center; box-shadow: 0 8px 25px rgba(0, 123, 255, 0.1); transition: all 0.3s ease;">
+                    <div class="value-icon"
+                        style="background: linear-gradient(135deg, #007bff 0%, #0056b3 100%); width: 60px; height: 60px; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 20px; color: white;">
+                        <i class="fas fa-leaf"></i>
+                    </div>
+                    <h4 style="color: #007bff; font-weight: 600; margin-bottom: 15px;">Enhanced Training</h4>
+                    <p style="color: #495057; line-height: 1.6;">
+                        Training modules in marketing, leadership, and finance to empower member entrepreneurs.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- may be in future -->
+<section class="team-section py-5">
+    <div class="container">
+        <div class="row">
+            <div class="col-12 text-center mb-5">
+                <h2 class="section-title">Our Leadership</h2>
+                <p class="section-subtitle">
+                    Experienced professionals dedicated to community empowerment
+                </p>
+            </div>
+        </div>
+        <div class="row g-4 justify-content-center">
+            <div class="col-lg-4 col-md-6 col-sm-12">
+                <div class="team-card">
+                    <div class="team-image">
+                        <img src="{% static 'website/images/arnab.jpeg' %}" loading="lazy" alt="Team Member"
+                            class="img-fluid" />
+                    </div>
+                    <div class="team-info">
+                        <h4>Arnabb Mandall</h4>
+                        <p class="team-role">Chief Executive Officer</p>
+                        <!-- <p class="team-desc">
+                            20+ years of experience in community development and social
+                            entrepreneurship.
+                        </p> -->
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-4 col-md-6 col-sm-12">
+                <div class="team-card">
+                    <div class="team-image">
+                        <img src="{% static 'website/images/kakoli.jpeg' %}" loading="lazy" alt="Team Member"
+                            class="img-fluid" />
+                    </div>
+                    <div class="team-info">
+                        <h4>Kakoli Mallick</h4>
+                        <p class="team-role">Director of Operations</p>
+                        <!-- <p class="team-desc">
+                            Expert in program management and sustainable development
+                            initiatives.
+                        </p> -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+
+<!-- Contact Section -->
+<section id="contact" class="contact-section py-5"
+    style="background: linear-gradient(135deg, #982b00 0%, #001f91 50%, #b45d00 100%); position: relative;">
+    <div class="container">
+        <div class="row">
+            <div class="col-12 text-center mb-5">
+                <h2 class="section-title text-white"
+                    style="font-weight: 700; text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);">Get In Touch</h2>
+                <p class="section-subtitle text-white"
+                    style="font-size: 1.2rem; text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.2);">
+                    Let's discuss how we can empower your community together
+                </p>
+            </div>
+        </div>
+
+        <!-- Messages Display -->
+        <div class="row">
+            <div class="col-12">
+                <div id="contact-messages" style="display: none;"></div>
+            </div>
+        </div>
+
+        <div class="row g-4">
+            <div class="col-lg-8">
+                <div class="contact-form"
+                    style="background: rgba(255, 255, 255, 0.1); backdrop-filter: blur(20px); border: 1px solid rgba(255, 255, 255, 0.2); border-radius: 20px; padding: 30px;">
+                    <form id="contactForm" method="post">
+                        {% csrf_token %}
+                        <div class="row g-3">
+                            <div class="col-md-6">
+                                <label for="{{ contact_form.name.id_for_label }}" class="form-label text-white">Your
+                                    Name
+                                    *</label>
+                                {{ contact_form.name }}
+                                <div class="invalid-feedback"></div>
+                            </div>
+                            <div class="col-md-6">
+                                <label for="{{ contact_form.subject.id_for_label }}"
+                                    class="form-label text-white">Subject *</label>
+                                {{ contact_form.subject }}
+                                <div class="invalid-feedback"></div>
+                            </div>
+                            <div class="col-12">
+                                <label for="{{ contact_form.message.id_for_label }}"
+                                    class="form-label text-white">Message *</label>
+                                {{ contact_form.message }}
+                                <div class="invalid-feedback" style="color: aqua;"></div>
+                            </div>
+                            <div class="col-12">
+                                <button type="submit" class="btn btn-golden" id="submitBtn">
+                                    <span class="btn-text">Send Message</span>
+                                    <span class="spinner-border spinner-border-sm d-none" role="status"
+                                        aria-hidden="true"></span>
+                                </button>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+
+            <div class="col-lg-4">
+                <div class="contact-info"
+                    style="background: rgba(255, 255, 255, 0.1); backdrop-filter: blur(20px); border: 1px solid rgba(255, 255, 255, 0.2); border-radius: 20px; padding: 30px;">
+                    <div class="contact-item"
+                        style="margin-bottom: 30px; display: flex; align-items: center; gap: 20px;">
+                        <i class="fas fa-map-marker-alt" style="color: #ffeb3b; font-size: 1.5rem; width: 30px;"></i>
+                        <div>
+                            <h5 style="color: white; margin-bottom: 10px; font-weight: 600;">Address</h5>
+                            <p style="color: rgba(255, 255, 255, 0.8); margin: 0;">Ranibandh, Bankura<br />West Bengal,
+                                722148</p>
+                        </div>
+                    </div>
+
+                    <div class="contact-item"
+                        style="margin-bottom: 30px; display: flex; align-items: center; gap: 20px;">
+                        <i class="fas fa-phone" style="color: #ffeb3b; font-size: 1.5rem; width: 30px;"></i>
+                        <div>
+                            <h5 style="color: white; margin-bottom: 10px; font-weight: 600;">Call or WhatsApp</h5>
+                            <p style="color: rgba(255, 255, 255, 0.8); margin: 0;">9083912955 / 9002535959</p>
+                        </div>
+                    </div>
+
+                    <div class="contact-item" style="display: flex; align-items: center; gap: 20px;">
+                        <i class="fas fa-envelope" style="color: #ffeb3b; font-size: 1.5rem; width: 30px;"></i>
+                        <div>
+                            <h5 style="color: white; margin-bottom: 10px; font-weight: 600;">Email</h5>
+                            <p style="color: rgba(255, 255, 255, 0.8); margin: 0;">bhumiputra.bku@gmail.com</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<script>
+    document.addEventListener('DOMContentLoaded', function () {
+        const contactForm = document.getElementById('contactForm');
+        const submitBtn = document.getElementById('submitBtn');
+        const btnText = submitBtn.querySelector('.btn-text');
+        const spinner = submitBtn.querySelector('.spinner-border');
+        const messagesDiv = document.getElementById('contact-messages');
+
+        contactForm.addEventListener('submit', function (e) {
+            e.preventDefault();
+
+            // Clear previous errors
+            clearErrors();
+
+            // Show loading state
+            setLoadingState(true);
+
+            // Get form data
+            const formData = new FormData(contactForm);
+
+            // Make AJAX request
+            fetch('{% url "website:contact" %}', {
+                method: 'POST',
+                body: formData,
+                headers: {
+                    'X-CSRFToken': document.querySelector('[name=csrfmiddlewaretoken]').value,
+                }
+            })
+                .then(response => response.json())
+                .then(data => {
+                    setLoadingState(false);
+
+                    if (data.success) {
+                        showMessage(data.message, 'success');
+                        contactForm.reset();
+                    } else {
+                        showMessage(data.message, 'danger');
+                        if (data.errors) {
+                            displayFieldErrors(data.errors);
+                        }
+                    }
+                })
+                .catch(error => {
+                    setLoadingState(false);
+                    showMessage('❌ An unexpected error occurred. Please try again later.', 'danger');
+                    console.error('Error:', error);
+                });
+        });
+
+        function setLoadingState(loading) {
+            if (loading) {
+                submitBtn.disabled = true;
+                btnText.textContent = 'Sending...';
+                spinner.classList.remove('d-none');
+            } else {
+                submitBtn.disabled = false;
+                btnText.textContent = 'Send Message';
+                spinner.classList.add('d-none');
+            }
+        }
+
+        function showMessage(message, type) {
+            messagesDiv.innerHTML = `
+            <div class="alert alert-${type} alert-dismissible fade show" role="alert">
+                ${message}
+                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+            </div>
+        `;
+            messagesDiv.style.display = 'block';
+
+            // Auto hide after 5 seconds
+            setTimeout(() => {
+                const alert = messagesDiv.querySelector('.alert');
+                if (alert) {
+                    alert.classList.remove('show');
+                    setTimeout(() => {
+                        messagesDiv.style.display = 'none';
+                    }, 150);
+                }
+            }, 5000);
+        }
+
+        function clearErrors() {
+            const inputs = contactForm.querySelectorAll('.form-control');
+            inputs.forEach(input => {
+                input.classList.remove('is-invalid');
+            });
+
+            const errorDivs = contactForm.querySelectorAll('.invalid-feedback');
+            errorDivs.forEach(div => {
+                div.textContent = '';
+            });
+        }
+
+        function displayFieldErrors(errors) {
+            for (const [field, fieldErrors] of Object.entries(errors)) {
+                const input = contactForm.querySelector(`[name="${field}"]`);
+                if (input) {
+                    input.classList.add('is-invalid');
+                    const errorDiv = input.parentElement.querySelector('.invalid-feedback');
+                    if (errorDiv) {
+                        errorDiv.textContent = fieldErrors.join(', ');
+                    }
+                }
+            }
+        }
+    });
+</script>
+
+<style>
+    /* Additional color enhancements for better visual appeal */
+    .service-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 15px 40px rgba(0, 31, 145, 0.2) !important;
+    }
+
+    .testimonial:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 12px 35px rgba(180, 93, 0, 0.2) !important;
+    }
+
+    .value-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 15px 40px rgba(0, 31, 145, 0.2) !important;
+    }
+
+    .accordion-button:not(.collapsed) {
+        color: white !important;
+        background: linear-gradient(135deg, #001f91 0%, #1a3a7a 100%) !important;
+        box-shadow: none !important;
+    }
+
+    .accordion-button:focus {
+        box-shadow: none !important;
+        border: none !important;
+    }
+
+    .btn-golden:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 12px 35px rgba(255, 235, 59, 0.4) !important;
+    }
+
+    /* Form styling */
+    .contact-form .form-control {
+        background: rgba(255, 255, 255, 0.9) !important;
+        border: 1px solid rgba(255, 255, 255, 0.3) !important;
+        color: #495057 !important;
+        border-radius: 10px !important;
+    }
+
+    .contact-form .form-control:focus {
+        background: rgba(255, 255, 255, 1) !important;
+        border-color: #b45d00 !important;
+        box-shadow: 0 0 15px rgba(180, 93, 0, 0.2) !important;
+    }
+
+    /* Hero image section styling */
+    .hero-image {
+        background: linear-gradient(135deg, #982b00 0%, #001f91 25%, #b45d00 75%, #d4a574 100%);
+        padding: 80px 0;
+        position: relative;
+    }
+
+    .hero-overlay {
+        position: relative;
+        z-index: 2;
+        text-align: center;
+        color: white;
+    }
+
+    .text-shadow {
+        text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+    }
+
+    /* Business Plan Section Styles */
+    .business-plan-section {
+        position: relative;
+        overflow: hidden;
+    }
+
+    .business-plan-header {
+        background: linear-gradient(135deg, #ffffff 0%, #f8f9fa 100%);
+        border-radius: 20px;
+        padding: 2rem;
+        box-shadow: 0 4px 15px rgba(152, 43, 0, 0.1);
+        border: 1px solid #e9ecef;
+        position: relative;
+        overflow: hidden;
+    }
+
+    .business-plan-header::before {
+        content: '';
+        position: absolute;
+        top: -50%;
+        left: -50%;
+        width: 200%;
+        height: 200%;
+        background: linear-gradient(45deg, transparent 30%, rgba(152, 43, 0, 0.05) 50%, transparent 70%);
+        transform: rotate(45deg);
+        animation: shimmer-header 4s infinite;
+    }
+
+    @keyframes shimmer-header {
+        0% {
+            transform: translateX(-100%) translateY(-100%) rotate(45deg);
+        }
+
+        100% {
+            transform: translateX(100%) translateY(100%) rotate(45deg);
+        }
+    }
+
+    .page-title {
+        position: relative;
+        z-index: 2;
+    }
+
+    .page-subtitle {
+        position: relative;
+        z-index: 2;
+    }
+
+    .business-pdf-card {
+        background: white;
+        border: none;
+        border-radius: 20px;
+        box-shadow: 0 4px 15px rgba(152, 43, 0, 0.1);
+        transition: all 0.3s ease;
+        overflow: hidden;
+        height: 100%;
+        display: flex;
+        flex-direction: column;
+        position: relative;
+    }
+
+    .business-pdf-card:hover {
+        transform: translateY(-8px);
+        box-shadow: 0 8px 25px rgba(152, 43, 0, 0.15);
+    }
+
+    .pdf-card-body {
+        padding: 1.5rem;
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        position: relative;
+        z-index: 2;
+    }
+
+    .pdf-icon-container {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        background: linear-gradient(135deg, #982b00 0%, #b45d00 100%);
+        height: 120px;
+        margin-bottom: 1rem;
+        border-radius: 15px;
+        position: relative;
+        overflow: hidden;
+    }
+
+    .pdf-icon-container::before {
+        content: '';
+        position: absolute;
+        top: -50%;
+        left: -50%;
+        width: 200%;
+        height: 200%;
+        background: linear-gradient(45deg, transparent 30%, rgba(255, 255, 255, 0.1) 50%, transparent 70%);
+        transform: rotate(45deg);
+        animation: shimmer-icon 3s infinite;
+    }
+
+    @keyframes shimmer-icon {
+        0% {
+            transform: translateX(-100%) translateY(-100%) rotate(45deg);
+        }
+
+        100% {
+            transform: translateX(100%) translateY(100%) rotate(45deg);
+        }
+    }
+
+    .pdf-icon {
+        z-index: 2;
+        position: relative;
+    }
+
+    .pdf-title {
+        color: #982b00;
+        font-weight: 600;
+        font-size: 1.2rem;
+        margin-bottom: 0.5rem;
+        text-align: center;
+        line-height: 1.4;
+    }
+
+    .pdf-description {
+        color: #6c757d;
+        font-size: 0.9rem;
+        text-align: center;
+        margin-bottom: 1.5rem;
+        flex: 1;
+    }
+
+    .pdf-info {
+        background: #f8f9fa;
+        border-radius: 10px;
+        padding: 0.75rem;
+        margin-bottom: 1rem;
+        border-left: 4px solid #982b00;
+    }
+
+    .pdf-size {
+        font-size: 0.85rem;
+        color: #6c757d;
+        margin-bottom: 0;
+        display: flex;
+        align-items: center;
+    }
+
+    .pdf-actions {
+        display: flex;
+        gap: 0.75rem;
+        margin-top: auto;
+    }
+
+    .pdf-btn {
+        flex: 1;
+        padding: 12px 16px;
+        border: none;
+        border-radius: 12px;
+        font-weight: 600;
+        font-size: 0.9rem;
+        transition: all 0.3s ease;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.5rem;
+        text-decoration: none;
+        color: white;
+    }
+
+    .view-btn {
+        background: linear-gradient(135deg, #982b00 0%, #b45d00 100%);
+        box-shadow: 0 4px 12px rgba(152, 43, 0, 0.3);
+    }
+
+    .view-btn:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 8px 20px rgba(152, 43, 0, 0.4);
+        background: linear-gradient(135deg, #b45d00 0%, #982b00 100%);
+        color: white;
+        text-decoration: none;
+    }
+
+    .download-btn {
+        background: linear-gradient(135deg, #28a745 0%, #218838 100%);
+        box-shadow: 0 4px 12px rgba(40, 167, 69, 0.3);
+    }
+
+    .download-btn:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 8px 20px rgba(40, 167, 69, 0.4);
+        background: linear-gradient(135deg, #218838 0%, #28a745 100%);
+        color: white;
+        text-decoration: none;
+    }
+
+    .cta-box {
+        background: linear-gradient(135deg, #ffffff 0%, #f8f9fa 100%);
+        border-radius: 20px;
+        padding: 2.5rem;
+        box-shadow: 0 8px 25px rgba(152, 43, 0, 0.1);
+        border: 2px solid #e9ecef;
+        position: relative;
+        overflow: hidden;
+    }
+
+    .cta-box::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: -100%;
+        width: 100%;
+        height: 100%;
+        background: linear-gradient(90deg, transparent, rgba(152, 43, 0, 0.05), transparent);
+        animation: slide-shine 3s infinite;
+    }
+
+    @keyframes slide-shine {
+        0% {
+            left: -100%;
+        }
+
+        50% {
+            left: 100%;
+        }
+
+        100% {
+            left: -100%;
+        }
+    }
+
+    .cta-title {
+        color: #982b00;
+        font-weight: 700;
+        font-size: 2rem;
+        margin-bottom: 1rem;
+        position: relative;
+        z-index: 2;
+    }
+
+    .cta-subtitle {
+        color: #6c757d;
+        font-size: 1.1rem;
+        margin-bottom: 2rem;
+        position: relative;
+        z-index: 2;
+    }
+
+    .btn-golden {
+        background: linear-gradient(135deg, #d4a574 0%, #b45d00 100%);
+        color: white;
+        padding: 15px 30px;
+        font-size: 1.1rem;
+        font-weight: 600;
+        border-radius: 50px;
+        text-decoration: none;
+        transition: all 0.3s ease;
+        box-shadow: 0 8px 25px rgba(212, 165, 116, 0.3);
+        position: relative;
+        z-index: 2;
+        display: inline-block;
+    }
+
+    .btn-golden:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 12px 35px rgba(212, 165, 116, 0.4);
+        color: white;
+        text-decoration: none;
+    }
+
+    /* Responsive Design */
+    @media (max-width: 768px) {
+        .business-plan-header {
+            padding: 1.5rem;
+        }
+
+        .page-title {
+            font-size: 2rem;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        .pdf-actions {
+            flex-direction: column;
+        }
+
+        .pdf-btn {
+            width: 100%;
+        }
+
+        .cta-box {
+            padding: 2rem;
+        }
+
+        .cta-title {
+            font-size: 1.8rem;
+        }
+    }
+
+    @media (max-width: 576px) {
+        .business-plan-header {
+            padding: 1rem;
+        }
+
+        .page-title {
+            font-size: 1.8rem;
+        }
+
+        .pdf-card-body {
+            padding: 1.25rem;
+        }
+
+        .pdf-icon-container {
+            height: 100px;
+        }
+    }
+</style>
+{% endblock content %}

@@ -1,0 +1,180 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BHUMIPUTRA - {% block page_title %}{% endblock page_title %}</title>
+  <meta name="description" content="BHUMIPUTRA - A unit for commercial, economic, and social empowerment" />
+
+  <!-- Bootstrap CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+  <!-- Google Fonts -->
+  <link
+    href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Inter:wght@300;400;500;600&display=swap"
+    rel="stylesheet" />
+
+  <link rel="stylesheet" href="{% static 'website/styles/styles.css' %}" />
+  {% block css %}
+  {% endblock css %}
+</head>
+
+<body>
+  <!-- Navigation -->
+  <nav class="navbar navbar-expand-lg navbar-dark fixed-top">
+    <div class="container">
+      <a class="navbar-brand d-flex align-items-center" href="/">
+        <img src="{% static 'website/images/logo.png' %}" alt="BHUMIPUTRA Logo" loading="lazy" class="logo-nav me-2" />
+        <span class="brand-text">BHUMIPUTRA</span>
+      </a>
+
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+
+      <div class="collapse navbar-collapse" id="navbarNav">
+        <ul class="navbar-nav ms-auto">
+          <li class="nav-item">
+            <a class="nav-link" href="/">Home</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="/#services">Services</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="{% url 'website:product_list' %}">Products</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="{% url 'website:gallery' %}">Gallery</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="{% url 'website:distributer-list' %}">Distributers</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="/#contact">Contact</a>
+          </li>
+
+          <li class="nav-item center">
+            <a class="nav-link btn-login" style="color: #2c1810 !important"
+              href="https://app.thebhumiputra.com/login">Login</a>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+  {% block content %}
+
+
+  {% endblock content %}
+  <!-- Footer -->
+  <footer class="footer py-4">
+    <div class="container">
+      <div class="row align-items-center">
+        <div class="col-md-6">
+          <div class="footer-brand d-flex align-items-center">
+            <img src="{% static 'website/images/logo.png' %}" alt="BHUMIPUTRA Logo" class="footer-logo me-2" />
+            <span class="footer-text">BHUMIPUTRA</span>
+          </div>
+        </div>
+        <div class="col-md-6 text-md-end">
+          <p class="footer-copyright">
+            &copy; 2025 BHUMIPUTRA. All rights reserved.
+          </p>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Bootstrap JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", function () {
+      const navLinks = document.querySelectorAll(".navbar-nav .nav-link");
+      const currentPath = window.location.pathname;
+      const currentHash = window.location.hash;
+
+      function setActiveNavItem() {
+        // Remove active class from all links first
+        navLinks.forEach(link => link.classList.remove("active"));
+
+        let activeLink = null;
+
+        navLinks.forEach((link) => {
+          const linkHref = link.getAttribute("href");
+
+          // Skip login link
+          if (linkHref.includes("login")) return;
+
+          // Handle hash links (like /#services, /#contact)
+          if (linkHref.includes("#")) {
+            const linkPath = linkHref.split("#")[0] || "/";
+            const linkHash = "#" + linkHref.split("#")[1];
+
+            // Only activate if we're on the right page AND have the matching hash
+            if (currentPath === linkPath && currentHash === linkHash) {
+              activeLink = link;
+            }
+          }
+          // Handle regular page links
+          else {
+            if (currentPath === linkHref) {
+              activeLink = link;
+            }
+            // Handle sub-pages
+            else if (linkHref !== "/" && currentPath.startsWith(linkHref)) {
+              activeLink = link;
+            }
+          }
+        });
+
+        // If no specific section is targeted with hash, activate Home when on root
+        if (!activeLink && currentPath === "/" && !currentHash) {
+          const homeLink = document.querySelector('.nav-link[href="/"]');
+          if (homeLink) {
+            activeLink = homeLink;
+          }
+        }
+
+        // Set the active link
+        if (activeLink) {
+          activeLink.classList.add("active");
+        }
+      }
+
+      // Set initial active state
+      setActiveNavItem();
+
+      // Handle click events
+      navLinks.forEach((link) => {
+        link.addEventListener("click", function (e) {
+          const clickedHref = this.getAttribute("href");
+
+          // Skip login link
+          if (clickedHref.includes("login")) return;
+
+          // For hash links on the same page, activate immediately
+          if (clickedHref.includes("#") && clickedHref.startsWith("/")) {
+            navLinks.forEach((l) => l.classList.remove("active"));
+            this.classList.add("active");
+          }
+          // For regular page navigation, activate immediately
+          else if (!clickedHref.includes("#")) {
+            navLinks.forEach((l) => l.classList.remove("active"));
+            this.classList.add("active");
+          }
+        });
+      });
+
+      // Handle hash changes for single-page navigation
+      window.addEventListener("hashchange", function () {
+        setActiveNavItem();
+      });
+    });
+  </script>
+  {% block script %}
+  {% endblock script %}
+</body>
+
+</html>
