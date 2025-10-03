@@ -1,9 +1,10 @@
 
-role_list = [
+ROLE_LIST = [
     "IT",
     "ADMIN",
     "ACCOUNTANT",
-    "SALES"
+    "SALES",
+    "STAFF"
 ]
 
 GENDER_CHOICES = (

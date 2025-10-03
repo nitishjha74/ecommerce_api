@@ -118,8 +118,6 @@ class InviteUserSerializer(serializers.ModelSerializer):
             'gender',
             'address',
             'zip_code',
-            'parent',
-            "invite_tokens",
             'is_active',
         ]
         extra_kwargs = {
@@ -132,10 +130,8 @@ class InviteUserSerializer(serializers.ModelSerializer):
             'gender': {'required': True},
             'address': {'required': True},
             'zip_code': {'required': True},
-            'parent': {'required': True},
             'contact2': {'required': False},
             'is_active': {'required': False},
-            'invite_tokens': {'required': True},
         }
 
     def validate(self, data):
@@ -144,9 +140,6 @@ class InviteUserSerializer(serializers.ModelSerializer):
 
         if password != confirm_password:
             raise serializers.ValidationError({"password": "Passwords do not match.", "confirm_password": "Passwords do not match."})
-        
-        if data.get('invite_tokens') < 0:
-            raise serializers.ValidationError({"invite_tokens": "Invite tokens cannot be negative."})
 
         return data
 
@@ -185,11 +178,6 @@ class UserUpdateSerializer(serializers.ModelSerializer):
             'password': {'required': False},
             'wallet_balance': {'required': True},
         }
-
-    def validate_invite_tokens(self, value):
-        if value < 0:
-            raise serializers.ValidationError("Invite tokens cannot be negative.")
-        return value
 
 
 class PasswordChangeSerializer(serializers.Serializer):

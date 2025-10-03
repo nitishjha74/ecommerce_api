@@ -148,33 +148,10 @@ class UserList(APIView):
 @method_decorator(transaction.atomic, name='dispatch')
 class InviteUser(APIView):
 
-    def add_user_to_cache(self, user_instance):
-        """
-        Adds the user instance to the cache for quick access.
-        """
-        add_user_to_cache(user_instance)
-
     @swagger_auto_schema(**get_swagger_api_details("user_invite_post"))
     def post(self, request):
 
-        if not request.user.has_access("ADMIN,IT") and int(request.user.invite_tokens) <= 0:
-            return Response({
-                "status": 400,
-                "message": "You have no joining pins left. Please contact admin to get more pins.",
-                "logout": True
-            })
-
         serializer = InviteUserSerializer(data=request.data)
-        try:
-            User.objects.get(id=request.data.get("parent",""))
-            
-        except:
-            return Response({
-                "status": 400,
-                "error": {
-                    "parent": "Parent user does not exist."
-                }
-            })
 
         if serializer.is_valid():
             cleaned_data = serializer.validated_data
@@ -184,10 +161,6 @@ class InviteUser(APIView):
             if 'password' in cleaned_data:
 
                 cleaned_data["password"] = make_password(cleaned_data["password"])
-            
-            # if distributer
-            if request.data.get("is_distributer", False):
-                cleaned_data["role"] = "USER,DISTRIBUTER"
             
             user_add = uc.invite_user(cleaned_data)
             

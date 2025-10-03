@@ -1,21 +1,11 @@
 import os
 from django.db import models
-from django.utils.deconstruct import deconstructible
+
 import json
 
 from utils import generate_unique_id
 
 
-@deconstructible
-class RenameImageUpload:
-    def __init__(self, path):
-        self.path = path
-
-    def __call__(self, instance, filename):
-        ext = filename.split('.')[-1]
-        # Use uid or slug for filename; fall back to 'image' if neither is set
-        new_filename = f"{instance.uid or instance.slug or 'image'}.{ext}"
-        return os.path.join(self.path, new_filename)
 
 class ProductManager(models.Manager):
     def get_all_joining_packages(self):
@@ -31,13 +21,9 @@ class Products(models.Model):
 
     buy_price=models.DecimalField(max_digits=10, decimal_places=2, default=0.00)
     sell_price=models.DecimalField(max_digits=10, decimal_places=2, default=0.00)
-    offer_price=models.DecimalField(max_digits=10, decimal_places=2, default=0.00, help_text="Offer Price is the price after discount")
-    bv_price=models.IntegerField(default=0, help_text="Business Value Price") # (sell_price - buy_price)*100/25
-    is_joining_package=models.BooleanField(default=False, help_text="Is this product a joining package?")
+    mrp_price=models.DecimalField(max_digits=10, decimal_places=2, default=0.00)
 
-    stock=models.IntegerField(default=1)
-    images = models.CharField(max_length=255, null=True, blank=True)
-
+    taxs= models.JSONField(default=dict, blank=True)
 
     objects = ProductManager()
 
@@ -53,6 +39,6 @@ class Products(models.Model):
 
         self.name = self.name.lower()
 
-        self.bv_price = int((self.sell_price - self.buy_price) * 100 / 25)
         
         super(Products, self).save(*args, **kwargs)
+
