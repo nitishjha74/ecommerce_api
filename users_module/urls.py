@@ -15,5 +15,8 @@ urlpatterns = [
 
     # profile management
     path('profile', views.ProfileManageMent.as_view()),
+
+    #permission management
+    path('permission/<str:uid>', views.PermissionList.as_view()),
     
 ]

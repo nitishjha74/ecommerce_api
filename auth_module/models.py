@@ -1,12 +1,11 @@
 from django.db import models
 from django.contrib.auth.models import AbstractBaseUser, PermissionsMixin
 from django.utils import timezone
-
+from rest_framework.authtoken.models import Token
 
 from .manager import MyAccountManager
 from .constants import GENDER_CHOICES
 from utils import generate_unique_id
-from auth_module.constants import ROLE_LIST
 
 class User(AbstractBaseUser, PermissionsMixin):
     full_name = models.CharField(max_length=255, null= True, blank= True)
@@ -149,6 +148,15 @@ class User(AbstractBaseUser, PermissionsMixin):
             return False
         except:
             return False
+    
+    def force_logout(self):
+        # need to expire the user_token if user is updated
+
+        try:
+            token = Token.objects.get(user=self)
+            token.delete()
+        except Exception:
+            print("No token found")
     
 class PasswordResetToken(models.Model):
     user = models.ForeignKey(User, on_delete=models.CASCADE, related_name='password_reset_tokens')

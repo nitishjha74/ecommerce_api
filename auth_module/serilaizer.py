@@ -23,7 +23,6 @@ class LoginSerializer(serializers.Serializer):
 
 class UserSerializer(serializers.ModelSerializer):
     roles = serializers.SerializerMethodField()
-    is_distributer = serializers.SerializerMethodField()
     is_admin = serializers.SerializerMethodField()
     is_it = serializers.SerializerMethodField()
     
@@ -32,8 +31,6 @@ class UserSerializer(serializers.ModelSerializer):
         
         return obj.get_roles_list
 
-    def get_is_distributer(self, obj):
-        return obj.is_distributer
 
     def get_is_admin(self, obj):
         return obj.is_admin
@@ -43,7 +40,7 @@ class UserSerializer(serializers.ModelSerializer):
 
     class Meta:
         model = models.User
-        exclude = ["password"]
+        exclude = ["password","token","age","groups"]
 
 
 

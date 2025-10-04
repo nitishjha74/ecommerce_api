@@ -48,11 +48,6 @@ class UserListSerializer(serializers.ModelSerializer):
 
 class UserCreateSerializer(serializers.ModelSerializer):
     roles = serializers.ListField(required=True)
-    pan_number = serializers.CharField(
-        write_only=True,
-        required=True,
-        help_text="Pan Number"
-    )
 
     class Meta:
         model = User
@@ -159,9 +154,7 @@ class UserUpdateSerializer(serializers.ModelSerializer):
             'address',
             'zip_code',
             'is_active',
-            "invite_tokens",
             "password",
-            "wallet_balance"
             
         ]
         extra_kwargs = {
@@ -174,9 +167,7 @@ class UserUpdateSerializer(serializers.ModelSerializer):
             'address': {'required': True},
             'zip_code': {'required': True},
             'contact2': {'required': False},
-            'invite_tokens': {'required': True},
             'password': {'required': False},
-            'wallet_balance': {'required': True},
         }
 
 

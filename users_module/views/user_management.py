@@ -242,8 +242,7 @@ class UserDetailsUpdateView(APIView):
             if not user_update['error']:
             
                 # need to expire the user_token if user is updated
-                token, created = Token.objects.get_or_create(user=user)
-                token.delete()
+                user.force_logout()
 
                 return Response({
                     "status": 200,

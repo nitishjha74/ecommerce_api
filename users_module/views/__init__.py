@@ -8,6 +8,8 @@ from .user_management import (
 )
 from .profile import ProfileManageMent
 
+from .permission import PermissionList
+
 __all__ = [
     "UserList",
     "InviteUser",
@@ -15,5 +17,7 @@ __all__ = [
     "UserCacheSearch",
     "UserChangePassword",
     "UserFilter",
-    "ProfileManageMent"
+    "ProfileManageMent",
+
+    "PermissionList",
 ]
