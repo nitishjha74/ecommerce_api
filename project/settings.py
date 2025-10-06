@@ -48,6 +48,7 @@ INSTALLED_APPS = [
     "website",
     "order_module",
     "admin_dashboard",
+    "parties_module",
 
 ]
 

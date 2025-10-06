@@ -72,6 +72,16 @@ class User(AbstractBaseUser, PermissionsMixin):
         return self.has_access("DISTRIBUTER")
     
     @property
+    def is_sales(self):
+        """
+        Check if the user has the 'DISTRIBUTER' role.
+        
+        Returns:
+            bool: True if the user has the 'SALES' role, False otherwise.
+        """
+        return self.has_access("SALES")
+
+    @property
     def is_it(self):
         """
         Check if the user has the 'IT' role.

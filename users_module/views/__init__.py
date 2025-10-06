@@ -9,6 +9,7 @@ from .user_management import (
 from .profile import ProfileManageMent
 
 from .permission import PermissionList
+from .user_details import UserDetailPageAPI
 
 __all__ = [
     "UserList",
@@ -20,4 +21,5 @@ __all__ = [
     "ProfileManageMent",
 
     "PermissionList",
+    "UserDetailPageAPI",
 ]

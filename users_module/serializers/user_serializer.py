@@ -12,6 +12,7 @@ class UserListSerializer(serializers.ModelSerializer):
     is_distributer = serializers.SerializerMethodField()
     is_admin = serializers.SerializerMethodField()
     is_it = serializers.SerializerMethodField()
+    is_sales = serializers.SerializerMethodField()
     
 
     def get_roles(self, obj):
@@ -26,24 +27,12 @@ class UserListSerializer(serializers.ModelSerializer):
 
     def get_is_it(self, obj):
         return obj.is_it
-
+    
+    def get_is_sales(self,obj):
+        return obj.is_sales
     class Meta:
         model = User
-        fields = [
-            "id",
-            "id_prefix",
-            "full_name",
-            "email",
-            "contact1",
-            "is_staff",
-            "is_active",
-            "is_superuser",
-            "roles",
-            "date_joined",
-            "is_distributer",
-            "is_admin",
-            "is_it",
-        ]
+        exclude = ["password","age","permissions","token","groups","user_permissions","last_login"]
 
 
 class UserCreateSerializer(serializers.ModelSerializer):

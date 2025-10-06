@@ -18,5 +18,7 @@ urlpatterns = [
 
     #permission management
     path('permission/<str:uid>', views.PermissionList.as_view()),
-    
+
+    # 
+    path('<str:pk>/details', views.UserDetailPageAPI.as_view()),
 ]
