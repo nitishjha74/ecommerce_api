@@ -2,15 +2,15 @@ from product_management.models.products import (
     Products
 )
 
-from product_management.models.wearehouse import (
-    WeareHouse,
+from product_management.models.warehouse import (
+    WareHouse,
     WerehouseProductStock,
-    WeareHouseLog
+    WareHouseLog
 )
 
 __all__ = [
     'Products',
-    'WeareHouse',
+    'WareHouse',
     'WerehouseProductStock',
-    'WeareHouseLog'
+    'WareHouseLog'
 ]

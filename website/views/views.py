@@ -15,7 +15,7 @@ from ..models import ContactForm
 from utils import paginate
 from auth_module.custom_decorator import access_limited_to
 from ..serializer import ContactFormSerializer
-from product_management.views import get_products_from_cache
+from product_management.views.product import get_products_from_cache
 from auth_module.models import User
 from website.constants import business_documents
 

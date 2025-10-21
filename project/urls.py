@@ -43,6 +43,8 @@ urlpatterns = [
     path('media/', include('media_management.urls')),
     path('', include('website.urls')),
     path('order/', include('order_module.urls')),
+    path('parties/', include('parties_module.urls')),
+    
     
 ]
 if settings.DEBUG:

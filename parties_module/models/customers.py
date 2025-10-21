@@ -30,9 +30,7 @@ class Customer(models.Model):
     #balance
     gstin=models.CharField(max_length=255, default="", blank=True)
     credit_limit= models.FloatField(default=0.0)
-    opening_balance = models.FloatField(default=0.0)
-    opening_balance_type = models.CharField(max_length=255, choices=CUSTOMER_OPENING_BALANCE_TYPE, default="to_collect")
-
+    total_pending_amt= models.FloatField(default=0.0)
     class Meta:
         db_table = 'customer'
 

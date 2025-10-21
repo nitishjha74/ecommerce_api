@@ -1,6 +1,6 @@
 from drf_yasg import openapi
 
-from .serializers import ProductSerializer
+from .serializer.product import ProductSerializer
 
 
 api_details = {

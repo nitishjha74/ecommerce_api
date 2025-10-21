@@ -7,9 +7,9 @@ from django.core.cache import cache
 
 
 from utils import serilalizer_error_list, paginate
-from .swagger_doc import get_swagger_api_details
-from .models import Products
-from .serializers import ProductSerializer
+from product_management.swagger_doc import get_swagger_api_details
+from product_management.models import Products
+from product_management.serializer import ProductSerializer
 
 from auth_module.models import User
 from auth_module.custom_decorator import access_limited_to

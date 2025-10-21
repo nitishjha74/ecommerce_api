@@ -2,6 +2,8 @@ import os
 import random
 from django.db import models
 
+from auth_module.models import User
+
 def supplier_doc_upload_path(instance, filename):
     base, ext = os.path.splitext(filename)
     random_number = random.randint(1000, 9999)
@@ -26,6 +28,8 @@ class Supplier(models.Model):
     state=models.CharField(max_length=255, default="", blank=True)
     address=models.TextField(default="", blank=True)
 
+    total_pending_amt= models.FloatField(default=0.0)
+
     class Meta:
         db_table = 'supplier'
 
@@ -36,3 +40,18 @@ class SupplierDocuments(models.Model):
 
     class Meta:
         db_table = 'supplier_documents'
+
+class SupplierTransaction(models.Model):
+    TYPE = (
+        ("credit","credit"),
+        ("debit","debit")
+    )
+    supplier = models.ForeignKey(Supplier, on_delete=models.CASCADE)
+    amount = models.FloatField(default=0.0)
+    type = models.CharField(max_length=255, choices=TYPE, default="credit")
+
+    collected_by = models.ForeignKey(User, null=True, blank=True, on_delete=models.SET_NULL)
+    updated_at= models.DateTimeField(auto_now_add=True)
+    class Meta:
+        db_table = 'supplier_transactions'
+    

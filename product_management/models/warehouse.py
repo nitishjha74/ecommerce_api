@@ -4,7 +4,7 @@ from utils import generate_unique_id
 from product_management.models import Products
 from auth_module.models import User
 
-class WeareHouse(models.Model):
+class WareHouse(models.Model):
 
     uid=models.CharField(max_length=255, null=True, blank=True)
     name=models.CharField(max_length=255, null=True, blank=True)
@@ -18,31 +18,31 @@ class WeareHouse(models.Model):
     address = models.TextField(default="", blank=True)
 
     class Meta:
-        db_table = 'wearehouse'
+        db_table = 'warehouse'
 
     def save(self, *args, **kwargs):
         if not self.uid:
             self.uid = generate_unique_id(5)
         
-        super(WeareHouse, self).save(*args, **kwargs)
+        super(WareHouse, self).save(*args, **kwargs)
 
 
 class WerehouseProductStock(models.Model):
     """Store the updated stock after transaction"""
 
-    wearehouse = models.ForeignKey(WeareHouse, on_delete=models.SET_NULL, null=True, blank=True)
+    WareHouse = models.ForeignKey(WareHouse, on_delete=models.SET_NULL, null=True, blank=True)
     product = models.ForeignKey(Products, on_delete=models.CASCADE, null=True, blank=True)
 
     stock = models.IntegerField(default=0.0)
 
     class Meta:
-        db_table = 'wearehouse_product_stock'
+        db_table = 'warehouse_product_stock'
 
 
-class WeareHouseLog(models.Model):
+class WareHouseLog(models.Model):
     """Store all transactions"""
 
-    wearehouse = models.ForeignKey(WeareHouse, on_delete=models.SET_NULL, null=True, blank=True)
+    WareHouse = models.ForeignKey(WareHouse, on_delete=models.SET_NULL, null=True, blank=True)
     product = models.ForeignKey(Products, on_delete=models.CASCADE, null=True, blank=True)
 
     batch = models.CharField(max_length=255, default="", blank=True)
@@ -52,4 +52,4 @@ class WeareHouseLog(models.Model):
     updated_at = models.DateTimeField(auto_now_add=True)
 
     class Meta:
-        db_table = 'wearehouse_log'
+        db_table = 'warehouse_log'

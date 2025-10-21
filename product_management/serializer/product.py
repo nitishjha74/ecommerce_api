@@ -1,6 +1,7 @@
 from rest_framework import serializers
 
-from .models import Products
+from product_management.models import Products
+
 class ProductSerializer(serializers.ModelSerializer):
     class Meta:
         model = Products

@@ -11,7 +11,6 @@ from django.db.models import Q
 
 from auth_module.custom_decorator import access_limited_to
 from product_management.models import Products
-from product_management.serializers import ProductSerializer
 from auth_module.models import User
 from order_module.models import Order
 from order_module.serializers import OrderCreateSerializer, OrderListSerializer, DistributeJoiningPackageSerializer
