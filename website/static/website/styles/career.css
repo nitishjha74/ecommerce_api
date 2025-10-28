@@ -1,0 +1,230 @@
+
+/* HERO */
+.career-hero {
+  position: relative;
+  background-color: rgb(67, 120, 79);
+  height: 75vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+}
+
+.career-hero .overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.55);
+}
+
+.hero-content {
+  position: relative;
+  z-index: 1;
+  text-align: center;
+  max-width: 700px;
+  padding: 0 20px;
+}
+
+.hero-content h1 {
+  font-size: 2.8rem;
+  font-weight: 700;
+  margin-bottom: 10px;
+}
+
+.hero-content p {
+  font-size: 1.1rem;
+  margin-bottom: 25px;
+}
+
+.btn {
+  background: var(--color-accent);
+  color: #fff;
+  padding: 12px 28px;
+  border-radius: 8px;
+  text-decoration: none;
+  transition: 0.3s;
+  font-weight: 500;
+}
+
+.btn:hover {
+  background: var(--color-primary);
+}
+
+.btn-outline {
+  background: transparent;
+  border: 2px solid var(--color-accent);
+  color: var(--color-accent);
+}
+
+.btn-outline:hover {
+  background: var(--color-accent);
+  color: #fff;
+}
+
+/* ABOUT SECTION */
+.career-about {
+  padding: 80px 20px;
+  background: #f9fafb;
+}
+
+.career-about .container {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 2rem;
+  max-width: 1100px;
+  margin: auto;
+}
+
+.about-text {
+  flex: 1 1 50%;
+}
+
+.about-text h2 {
+  color: var(--color-primary);
+  font-size: 2rem;
+  margin-bottom: 15px;
+}
+
+.about-text p {
+  color: #555;
+  line-height: 1.6;
+  margin-bottom: 15px;
+}
+
+.about-image {
+  flex: 1 1 45%;
+}
+
+.about-image img {
+  width: 100%;
+  border-radius: 10px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+}
+
+/* CAREER MESSAGE */
+.career-message {
+  background: #eefbea;
+  padding: 60px 20px;
+  text-align: center;
+}
+
+.career-message h2 {
+  color: var(--color-primary);
+  font-size: 2rem;
+  margin-bottom: 10px;
+}
+
+.career-message a {
+  color: var(--color-accent);
+  font-weight: 600;
+}
+
+/* JOB OPENINGS */
+.career-openings {
+  padding: 80px 20px;
+  text-align: center;
+}
+
+.career-openings h2 {
+  color: var(--color-primary);
+  margin-bottom: 40px;
+}
+
+.job-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 25px;
+  max-width: 1100px;
+  margin: auto;
+}
+
+.job-card {
+  background: #f5f5f5;
+  border-radius: 10px;
+  padding: 25px;
+  text-align: left;
+  transition: transform 0.3s ease, background 0.3s ease;
+}
+
+.job-card:hover {
+  transform: translateY(-5px);
+  background: #eefbea;
+}
+
+.job-card h3 {
+  color: var(--color-primary);
+  margin-bottom: 10px;
+}
+
+.job-card ul {
+  list-style: none;
+  padding: 0;
+  margin: 10px 0 15px;
+}
+
+.job-card ul li {
+  font-size: 0.9rem;
+  color: #666;
+}
+
+.apply-btn {
+  background: var(--color-accent);
+  color: #fff;
+  padding: 8px 18px;
+  border-radius: 6px;
+  text-decoration: none;
+  font-size: 0.9rem;
+}
+
+.apply-btn:hover {
+  background: var(--color-primary);
+}
+
+/* CTA */
+.career-cta {
+  background: var(--color-primary);
+  color: #fff;
+  padding: 80px 20px;
+  text-align: center;
+}
+
+.career-cta h2 {
+  font-size: 2rem;
+  margin-bottom: 10px;
+}
+
+.career-cta p {
+  font-size: 1.1rem;
+  margin-bottom: 20px;
+}
+
+.career-cta .btn {
+  background: #fff;
+  color: var(--color-primary);
+  font-weight: 600;
+}
+
+.career-cta .btn:hover {
+  background: var(--color-accent);
+  color: #fff;
+}
+
+/* RESPONSIVE */
+@media (max-width: 768px) {
+  .career-about .container {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .about-image {
+    order: -1;
+  }
+
+  .hero-content h1 {
+    font-size: 2.2rem;
+  }
+
+  .career-message h2 {
+    font-size: 1.7rem;
+  }
+}

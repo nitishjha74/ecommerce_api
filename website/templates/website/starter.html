@@ -3,178 +3,157 @@
 <html lang="en">
 
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>BHUMIPUTRA - {% block page_title %}{% endblock page_title %}</title>
-  <meta name="description" content="BHUMIPUTRA - A unit for commercial, economic, and social empowerment" />
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>COLIX AGRO - {% block page_title %}{% endblock page_title %}</title>
 
-  <!-- Bootstrap CSS -->
-  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet" />
-  <!-- Font Awesome -->
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
-  <!-- Google Fonts -->
-  <link
-    href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Inter:wght@300;400;500;600&display=swap"
-    rel="stylesheet" />
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
 
-  <link rel="stylesheet" href="{% static 'website/styles/styles.css' %}" />
-  {% block css %}
-  {% endblock css %}
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&family=Playfair+Display:ital,wght@0,400;0,700;1,700&display=swap" rel="stylesheet">
+
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet" />
+    
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js" defer></script>
+
+    <script src="https://unpkg.com/lucide@latest" defer></script>
+
+    <link rel="stylesheet" href="{% static 'website/styles/styles.css' %}" />
+
+    {% block css %}{% endblock css %}
 </head>
 
-<body>
-  <!-- Navigation -->
-  <nav class="navbar navbar-expand-lg navbar-dark fixed-top">
-    <div class="container">
-      <a class="navbar-brand d-flex align-items-center" href="/">
-        <img src="{% static 'website/images/logo.png' %}" alt="BHUMIPUTRA Logo" loading="lazy" class="logo-nav me-2" />
-        <span class="brand-text">BHUMIPUTRA</span>
-      </a>
+<body class="antialiased">
 
-      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
-        <span class="navbar-toggler-icon"></span>
-      </button>
+    <header id="header-sticky" class="header-sticky fixed-top" style="z-index: 9999;">
+        <nav class="navbar navbar-expand-lg navbar-dark navbar-main">
+            <div class="container-fluid container-lg">
 
-      <div class="collapse navbar-collapse" id="navbarNav">
-        <ul class="navbar-nav ms-auto">
-          <li class="nav-item">
-            <a class="nav-link" href="/">Home</a>
-          </li>
-          <li class="nav-item">
-            <a class="nav-link" href="/#services">Services</a>
-          </li>
-          <li class="nav-item">
-            <a class="nav-link" href="{% url 'website:product_list' %}">Products</a>
-          </li>
-          <li class="nav-item">
-            <a class="nav-link" href="{% url 'website:gallery' %}">Gallery</a>
-          </li>
-          <li class="nav-item">
-            <a class="nav-link" href="{% url 'website:distributer-list' %}">Distributers</a>
-          </li>
-          <li class="nav-item">
-            <a class="nav-link" href="/#contact">Contact</a>
-          </li>
+                <a class="navbar-brand d-flex align-items-center" href="{% url 'website:home' %}">
+                    <img src="{% static 'website/images/logo-png.png' %}" alt="logo" class="rounded-circle bg-white p-1 shadow" style="height: 40px; width: 40px;" />
+                    <span class="brand-text ms-3 text-white font-weight-bold">COLIX AGRO</span>
+                </a>
 
-          <li class="nav-item center">
-            <a class="nav-link btn-login" style="color: #2c1810 !important"
-              href="https://app.thebhumiputra.com/login">Login</a>
-          </li>
-        </ul>
-      </div>
-    </div>
-  </nav>
-  {% block content %}
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+
+                <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+                    <div class="navbar-nav align-items-lg-center">
+                        <a href="{% url 'website:home' %}" class="nav-link-custom nav-link mx-lg-2">Home</a>
+                        <a href="{% url 'website:about' %}#about" class="nav-link-custom nav-link mx-lg-2">About Us</a>
+                        <a href="{% url 'website:gallery' %}" class="nav-link-custom nav-link mx-lg-2">Gallery</a>
+                        <a href="{% url 'website:home' %}#portfolio" class="nav-link-custom nav-link mx-lg-2">Portfolio</a>
+                        <a href="{% url 'website:home' %}#contact" class="nav-link-custom nav-link mx-lg-2">Contact</a>
+                        <a href="#" class="btn-solid-brown ms-lg-3 mt-2 mt-lg-0 text-center">Login</a>
+                    </div>
+                </div>
+            </div>
+        </nav>
+        </header>
 
 
-  {% endblock content %}
-  <!-- Footer -->
-  <footer class="footer py-4">
-    <div class="container">
-      <div class="row align-items-center">
-        <div class="col-md-6">
-          <div class="footer-brand d-flex align-items-center">
-            <img src="{% static 'website/images/logo.png' %}" alt="BHUMIPUTRA Logo" class="footer-logo me-2" />
-            <span class="footer-text">BHUMIPUTRA</span>
-          </div>
+    {% block content %}
+    {% endblock content %}
+
+
+   <footer class="mt-5 pt-5" style="background-color: var(--color-primary); color: var(--color-text-light);">
+    <div class="container-fluid container-lg pt-4 pb-4">
+        
+        <div class="row g-4 border-bottom border-success pb-4">
+            
+            <div class="col-12 col-md-3">
+                <div class="d-flex align-items-center mb-3">
+                    <img src="{% static 'website/images/logo-png.png' %}" alt="logo" 
+                        class="rounded-circle bg-white p-1" style="height: 32px; width: 32px;">
+                    <span class="brand-text ms-2 fs-5">COLIX AGRO</span>
+                </div>
+                <p class="small text-gray-200 opacity-75">Pioneering agricultural innovation for a sustainable future.</p>
+            </div>
+            
+            <div class="col-6 col-md-2">
+                <h5 class="fw-semibold mb-3">About</h5>
+                <ul class="list-unstyled small d-grid gap-2">
+                    <li><a href="{% url 'website:career' %}" class="text-decoration-none text-reset hover-text-accent">Career</a></li>
+                    <li><a href="{% url 'website:about' %}" class="text-decoration-none text-reset hover-text-accent">About Us</a></li>
+                    <li><a href="{% url 'website:home' %}#about" class="text-decoration-none text-reset hover-text-accent">Our Story</a></li>
+                    <li><a href="{% url 'website:gallery' %}" class="text-decoration-none text-reset hover-text-accent">Gallery</a></li>
+                    <li><a href="{% url 'website:home' %}#portfolio" class="text-decoration-none text-reset hover-text-accent">Products</a></li>
+                </ul>
+            </div>
+            
+            <div class="col-6 col-md-2">
+                <h5 class="fw-semibold mb-3">Media & Investors</h5>
+                <ul class="list-unstyled small d-grid gap-2">
+                    <li><a href="#" class="text-decoration-none text-reset hover-text-accent">News</a></li>
+                    <li><a href="#" class="text-decoration-none text-reset hover-text-accent">Reports</a></li>
+                </ul>
+            </div>
+            
+            <div class="col-6 col-md-2">
+                <h5 class="fw-semibold mb-3">Support</h5>
+                <ul class="list-unstyled small d-grid gap-2">
+                    <li><a href="{% url 'website:home' %}#contact" class="text-decoration-none text-reset hover-text-accent">Contact</a></li>
+                    <li><a href="#" class="text-decoration-none text-reset hover-text-accent">FAQ</a></li>
+                </ul>
+            </div>
+            
+            <div class="col-6 col-md-3">
+                <h5 class="fw-semibold mb-3">Connect</h5>
+                <div class="d-flex gap-3">
+                    <a href="https://www.facebook.com/share/17FZwSauSb/" class="text-reset hover-text-accent">
+                        <i data-lucide="facebook" style="width: 20px; height: 20px;"></i>
+                    </a>
+                    <a href="https://www.instagram.com/colixagro" class="text-reset hover-text-accent">
+                        <i data-lucide="instagram" style="width: 20px; height: 20px;"></i>
+                    </a>
+                    <a href="https://www.linkedin.com/in/colix-agro-89756b386/" class="text-reset hover-text-accent">
+                        <i data-lucide="linkedin" style="width: 20px; height: 20px;"></i>
+                    </a>
+                </div>
+            </div>
+            
         </div>
-        <div class="col-md-6 text-md-end">
-          <p class="footer-copyright">
-            &copy; 2025 BHUMIPUTRA. All rights reserved.
-          </p>
+
+        <div class="text-center pt-3 small text-gray-300 opacity-75">
+            &copy; <span id="current-year"></span> COLIX AGRO. All rights reserved.
         </div>
-      </div>
     </div>
-  </footer>
+</footer>
 
-  <!-- Bootstrap JS -->
-  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
-  <script>
-    document.addEventListener("DOMContentLoaded", function () {
-      const navLinks = document.querySelectorAll(".navbar-nav .nav-link");
-      const currentPath = window.location.pathname;
-      const currentHash = window.location.hash;
+<script>
+    // Script to update the current year dynamically
+    document.getElementById('current-year').textContent = new Date().getFullYear();
+</script>
+    {% block script %}{% endblock script %}
 
-      function setActiveNavItem() {
-        // Remove active class from all links first
-        navLinks.forEach(link => link.classList.remove("active"));
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
 
-        let activeLink = null;
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+            // AOS init & lucide icons
+            AOS.init({ once: true, duration: 800 });
+            if (typeof lucide !== 'undefined') lucide.createIcons();
 
-        navLinks.forEach((link) => {
-          const linkHref = link.getAttribute("href");
+            // Header scroll effect
+            const header = document.getElementById('header-sticky');
+            const onScroll = () => {
+                if (window.scrollY > 80) {
+                    header.classList.add('scrolled');
+                    document.body.classList.add('scrolled');
+                } else {
+                    header.classList.remove('scrolled');
+                    document.body.classList.remove('scrolled');
+                }
+            };
+            window.addEventListener('scroll', onScroll);
+            onScroll();
 
-          // Skip login link
-          if (linkHref.includes("login")) return;
-
-          // Handle hash links (like /#services, /#contact)
-          if (linkHref.includes("#")) {
-            const linkPath = linkHref.split("#")[0] || "/";
-            const linkHash = "#" + linkHref.split("#")[1];
-
-            // Only activate if we're on the right page AND have the matching hash
-            if (currentPath === linkPath && currentHash === linkHash) {
-              activeLink = link;
-            }
-          }
-          // Handle regular page links
-          else {
-            if (currentPath === linkHref) {
-              activeLink = link;
-            }
-            // Handle sub-pages
-            else if (linkHref !== "/" && currentPath.startsWith(linkHref)) {
-              activeLink = link;
-            }
-          }
+            // current year
+            const y = document.getElementById('current-year');
+            if (y) y.textContent = new Date().getFullYear();
         });
-
-        // If no specific section is targeted with hash, activate Home when on root
-        if (!activeLink && currentPath === "/" && !currentHash) {
-          const homeLink = document.querySelector('.nav-link[href="/"]');
-          if (homeLink) {
-            activeLink = homeLink;
-          }
-        }
-
-        // Set the active link
-        if (activeLink) {
-          activeLink.classList.add("active");
-        }
-      }
-
-      // Set initial active state
-      setActiveNavItem();
-
-      // Handle click events
-      navLinks.forEach((link) => {
-        link.addEventListener("click", function (e) {
-          const clickedHref = this.getAttribute("href");
-
-          // Skip login link
-          if (clickedHref.includes("login")) return;
-
-          // For hash links on the same page, activate immediately
-          if (clickedHref.includes("#") && clickedHref.startsWith("/")) {
-            navLinks.forEach((l) => l.classList.remove("active"));
-            this.classList.add("active");
-          }
-          // For regular page navigation, activate immediately
-          else if (!clickedHref.includes("#")) {
-            navLinks.forEach((l) => l.classList.remove("active"));
-            this.classList.add("active");
-          }
-        });
-      });
-
-      // Handle hash changes for single-page navigation
-      window.addEventListener("hashchange", function () {
-        setActiveNavItem();
-      });
-    });
-  </script>
-  {% block script %}
-  {% endblock script %}
+    </script>
 </body>
-
 </html>

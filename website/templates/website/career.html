@@ -1,0 +1,95 @@
+{% extends 'website/starter.html' %}
+{% load static %}
+{% block page_title %}Career{% endblock page_title %}
+
+{% block css %}
+<link rel="stylesheet" href="{% static 'website/styles/career.css' %}">
+{% endblock css %}
+
+{% block content %}
+
+<!-- HERO SECTION -->
+<section class="career-hero">
+  <div class="overlay"></div>
+  <div class="hero-content" data-aos="fade-up" data-aos-duration="1000">
+    <h1>Join Our Growing Team</h1>
+    <p>Be part of a mission to revolutionize sustainable agriculture with innovation and purpose.</p>
+    <a href="#openings" class="btn">View Open Positions</a>
+  </div>
+</section>
+
+<!-- ABOUT CAREERS -->
+<section class="career-about">
+  <div class="container">
+    <div class="about-text" data-aos="fade-right">
+      <h2>Why Work With Us?</h2>
+      <p>
+        At COLIX AGRO, we’re driven by a vision to create positive change in agriculture through science, technology,
+        and collaboration. We foster a culture of innovation, teamwork, and continuous learning.
+      </p>
+      <p>
+        If you’re passionate about sustainability and want to make an impact, we’d love to have you on our team.
+      </p>
+      <a href="mailto:colixagro@gmail.com" class="btn btn-outline">Send Your CV</a>
+    </div>
+
+    <div class="about-image" data-aos="fade-left">
+      <img src="{% static 'website/images/growth.png' %}" alt="Teamwork">
+    </div>
+  </div>
+</section>
+
+<!-- CAREER MESSAGE -->
+<section class="career-message">
+  <div class="container" data-aos="zoom-in">
+    <h2>Careers</h2>
+    <p>To work with us, send your CV to <a href="mailto:colixagro@gmail.com">colixagro@gmail.com</a></p>
+  </div>
+</section>
+
+<!-- JOB OPENINGS -->
+<section id="openings" class="career-openings">
+  <div class="container">
+    <h2 data-aos="fade-down">Current Openings</h2>
+    <div class="job-list">
+
+      <div class="job-card" data-aos="fade-up" data-aos-delay="100">
+        <h3>Marketing Executive</h3>
+        <p>Build strong relationships with farmers and distributors while promoting our latest agro products.</p>
+        <ul>
+          <li>Location: Bhubaneswar</li>
+          <li>Experience: 1–3 Years</li>
+          <li>Type: Full-Time</li>
+        </ul>
+        <a href="mailto:colixagro@gmail.com" class="apply-btn">Apply Now</a>
+      </div>
+
+      <div class="job-card" data-aos="fade-up" data-aos-delay="200">
+        <h3>Research Analyst</h3>
+        <p>Assist in developing and testing sustainable agricultural formulations and solutions.</p>
+        <ul>
+          <li>Location: Pune</li>
+          <li>Experience: 2+ Years</li>
+          <li>Type: Full-Time</li>
+        </ul>
+        <a href="mailto:colixagro@gmail.com" class="apply-btn">Apply Now</a>
+      </div>
+
+      <div class="job-card" data-aos="fade-up" data-aos-delay="300">
+        <h3>Sales Coordinator</h3>
+        <p>Coordinate sales efforts and ensure smooth communication between internal and external teams.</p>
+        <ul>
+          <li>Location: Delhi</li>
+          <li>Experience: 1–2 Years</li>
+          <li>Type: Full-Time</li>
+        </ul>
+        <a href="mailto:colixagro@gmail.com" class="apply-btn">Apply Now</a>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+
+{% endblock content %}

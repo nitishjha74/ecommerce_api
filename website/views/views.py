@@ -21,7 +21,7 @@ from website.constants import business_documents
 
 app_name = 'website/'
 
-@method_decorator(cache_page(60 * 60 * 24), name='get')  # Cache for 24 hours
+# @method_decorator(cache_page(60 * 60 * 24), name='get')  # Cache for 24 hours
 class IndexView(View):
     template = app_name + 'landing.html'
     form_class = ContactFormForm
@@ -34,9 +34,22 @@ class IndexView(View):
         }
         return render(request, self.template, context)
     
+class AboutView(View):
+    template = app_name + 'about.html'
 
+    def get(self, request):
 
-@method_decorator(cache_page(60 * 60 * 24), name='get')  # Cache for 24 hours    
+        return render(request, self.template)
+    
+
+class CareerView(View):
+    template = app_name + 'career.html'
+
+    def get(self, request):
+
+        return render(request, self.template)
+
+# @method_decorator(cache_page(60 * 60 * 24), name='get')  # Cache for 24 hours    
 class ProductListView(View):
     template = app_name + 'product_list.html'
 
@@ -66,7 +79,9 @@ class ContactPOSTView(View):
                 'success': True,
                 'message': '✅ Thank you! Your message has been sent successfully. We will get back to you soon.'
             })
-        else:
+        else: 
+            print("Form errors:", form.errors)
+
             return JsonResponse({
                 'success': False,
                 'message': '❌ There was an error sending your message. Please check the form and try again.',
@@ -126,7 +141,7 @@ class ContactList(APIView):
             "contact_id": contact_id
         })
 
-@method_decorator(cache_page(60 * 60 * 24), name='get')  # Cache for 24 hours
+# @method_decorator(cache_page(60 * 60 * 24), name='get')  # Cache for 24 hours
 class DistributerList(View):
     template = app_name+"distributer-list.html"
 
