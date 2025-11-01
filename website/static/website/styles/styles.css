@@ -18,7 +18,7 @@ body{
 
 .brand-text{
     font-family: 'Playfair Display', serif;
-    color: var(--color-accent);
+    color: var(--color-text-light);
     text-shadow: 0 2px 8px rgba(0,0,0,0.25);
     font-weight:700;
     font-size: 1.15rem;
@@ -239,5 +239,5 @@ body{
 }
 
 .text-yellow-100 {
-  color: #facc15 !important; /* or your desired yellow shade */
+  color: #977b0e !important; /* or your desired yellow shade */
 }

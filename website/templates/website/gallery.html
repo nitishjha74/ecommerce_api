@@ -140,18 +140,16 @@
 
 <section class="gallery-section container-lg">
   <div class="row g-4">
-    {% for gallery in gallery_list %}
-    <div class="col-lg-4 col-md-6 col-12" data-aos="fade-up" data-aos-delay="{{ forloop.counter0|add:1 }}00">
-      <a href="{{ gallery.image.url }}" class="fancybox" rel="ligthbox" title="{{ gallery.title }}">
-        <div class="gallery-card shadow">
-          <img src="{{ gallery.image.url }}" alt="{{ gallery.title }}">
-          <div class="gallery-title">{{ gallery.title }}</div>
+     {% for gallery in gallery_list %}
+    <div class="col-lg-4 col-md-12 mb-4 mb-lg-0">
+      <div class="gallery-card position-relative mb-4">
+        <img style="max-height: 320px;" src="{{gallery.image}}" class="w-100 shadow-1-strong rounded"
+          alt="{{gallery.title}}" />
+        <div class="gallery-title text-center px-2 py-2 w-100"
+          style="position: absolute; left: 0; bottom: 0; background: rgba(0,0,0,0.55); color: #fff; font-size: 1.05rem; border-radius: 0 0 0.5rem 0.5rem;">
+          {{gallery.title}}
         </div>
-      </a>
-    </div>
-    {% empty %}
-    <div class="col-12 text-center text-secondary py-5">
-      <p class="fs-5">No gallery items available.</p>
+      </div>
     </div>
     {% endfor %}
   </div>

@@ -21,14 +21,14 @@
                             Harnessing technology and sustainable practices to deliver smarter crop care solutions that increase yields and support farmers.
                         </p>
 
-                        <div class="d-flex flex-wrap gap-3">
+                        <!-- <div class="d-flex flex-wrap gap-3">
                             <a href="#about" class="btn-solid-brown d-inline-flex align-items-center" data-aos="zoom-in" data-aos-delay="200">
                                 About Company
                             </a>
                             <a href="#portfolio" class="btn-outline-gold d-inline-flex align-items-center" data-aos="zoom-in" data-aos-delay="350">
                                 Browse Products
                             </a>
-                        </div>
+                        </div> -->
                     </div>
 
                     <div class="col-md-6 d-flex justify-content-center justify-content-md-end" data-aos="fade-left" data-aos-duration="1100">
@@ -216,37 +216,80 @@
         </div>
     </section>
 
-   <section class="bg-white py-4 py-lg-5">
-    <div class="container-fluid container-lg text-center">
-        <h3 class="fs-4 fw-bold text-[var(--color-primary)] mb-4" data-aos="fade-up">Our Collaborations</h3>
+
         
-        <div class="d-flex flex-wrap justify-content-center align-items-center gap-4 gap-md-5">
-            
-            <img src="https://placehold.co/140x48/FFFFFF/0A2D0A?text=Partner+1" 
-                class="rounded p-1 bg-white shadow" 
-                alt="partner" 
-                style="height: 48px;">
-            
-            <img src="https://placehold.co/140x48/FFFFFF/0A2D0A?text=Partner+2" 
-                class="rounded p-1 bg-white shadow" 
-                alt="partner" 
-                style="height: 48px;">
-            
-            <img src="https://placehold.co/140x48/FFFFFF/0A2D0A?text=Partner+3" 
-                class="rounded p-1 bg-white shadow" 
-                alt="partner" 
-                style="height: 48px;">
-            
-            <img src="https://placehold.co/140x48/FFFFFF/0A2D0A?text=Partner+4" 
-                class="rounded p-1 bg-white shadow" 
-                alt="partner" 
-                style="height: 48px;">
-                
-        </div>
+<section class="bg-white py-4 py-lg-5">
+  <div class="container-fluid container-lg text-center">
+    <h3 class="fs-4 fw-bold text-[var(--color-primary)] mb-4" data-aos="fade-up">Our Products</h3>
+
+    <div class="d-flex flex-wrap justify-content-center align-items-center gap-4 gap-md-5">
+
+      <!-- Product 1 -->
+      <div class="p-2 bg-white rounded shadow-sm product-box" 
+           data-bs-toggle="modal" 
+           data-bs-target="#productModal" 
+           data-pdf="{% static 'website/pdf/product1.pdf' %}" 
+           data-name="Product 1" 
+           data-img="{% static 'website/images/products/product1.jpeg' %}"
+           style="width: 140px; cursor: pointer;">
+        <img src="{% static 'website/images/products/product1.jpeg' %}" alt="Product 1" 
+             class="img-fluid rounded" 
+             style="height: 120px; object-fit: contain;">
+        <p class="mt-2 small text-[var(--color-primary)] fw-semibold">Product 1</p>
+      </div>
+
+      <!-- Product 2 -->
+      <div class="p-2 bg-white rounded shadow-sm product-box" 
+           data-bs-toggle="modal" 
+           data-bs-target="#productModal" 
+           data-pdf="{% static 'website/pdf/stickall.pdf' %}" 
+           data-name="Product 2" 
+           data-img="{% static 'website/images/products/product2.jpg' %}"
+           style="width: 140px; cursor: pointer;">
+        <img src="{% static 'website/images/products/product2.jpg' %}" alt="Product 2" 
+             class="img-fluid rounded" 
+             style="height: 120px; object-fit: contain;">
+        <p class="mt-2 small text-[var(--color-primary)] fw-semibold">Product 2</p>
+      </div>
+
+      <!-- Product 3 -->
+      <div class="p-2 bg-white rounded shadow-sm product-box" 
+           data-bs-toggle="modal" 
+           data-bs-target="#productModal" 
+           data-pdf="{% static 'website/pdf/product3.pdf' %}" 
+           data-name="Product 3" 
+           data-img="{% static 'website/images/products/product3.jpeg' %}"
+           style="width: 140px; cursor: pointer;">
+        <img src="{% static 'website/images/products/product3.jpeg' %}" alt="Product 3" 
+             class="img-fluid rounded" 
+             style="height: 120px; object-fit: contain;">
+        <p class="mt-2 small text-[var(--color-primary)] fw-semibold">Product 3</p>
+      </div>
+
     </div>
+  </div>
 </section>
 
-   <section class="py-4 py-lg-5" style="background-color: var(--color-primary);">
+<!-- Modal -->
+<div class="modal fade" id="productModal" tabindex="-1" aria-labelledby="productModalLabel" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content rounded-3">
+      <div class="modal-header">
+        <h5 class="modal-title fw-bold" id="productModalLabel">Product Details</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="modal-body text-center">
+        <img id="modalImage" src="" alt="Product" class="img-fluid rounded mb-3" style="max-height: 200px; object-fit: contain;">
+        <h6 id="modalProductName" class="fw-semibold mb-3 text-[var(--color-primary)]"></h6>
+        <a id="modalPdfLink" href="#" target="_blank" class="btn btn-success">Open PDF</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+
+   <!-- <section class="py-4 py-lg-5" style="background-color: var(--color-primary);">
     <div class="container-fluid container-lg text-center">
         <h3 class="fs-4 fw-bold text-white mb-3">Investor Resources</h3>
         
@@ -259,46 +302,50 @@
             <a href="#" class="btn-solid-brown">Investor Portal</a>
         </div>
     </div>
-</section>
+</section> -->
 
     <section class="bg-white py-4 py-lg-5">
     <div class="container-fluid container-lg">
-        <h3 class="fs-4 fw-bold text-[var(--color-primary)] mb-4 text-center">Life at COLIX AGRO</h3>
+        <h3 class="fs-4 fw-bold text-[var(--color-primary)] mb-4 text-center">Our Vision</h3>
         
         <div class="row g-4">
             
+            <!-- Vision 1 -->
             <div class="col-12 col-md-6">
                 <div class="position-relative overflow-hidden rounded-xl shadow-lg transform-transition hover-scale-105 h-100">
-                    <img src="{% static 'website/images/green.png' %}" class="w-100 h-100 object-fit-cover" alt="" style="min-height: 200px;">
+                    <img src="{% static 'website/images/progress.png' %}" class="w-100 h-100 object-fit-cover" alt="Sustainable Agriculture" style="min-height: 200px;">
                     <div class="position-absolute bottom-0 start-0 bg-black bg-opacity-40 p-3 w-100">
-                        <h4 class="text-white fw-semibold fs-6 m-0">Purpose-Led Progress</h4>
+                        <h4 class="text-white fw-semibold fs-6 m-0">Driving Sustainable Agriculture</h4>
                     </div>
                 </div>
             </div>
             
+            <!-- Vision 2 -->
             <div class="col-6 col-md-2">
                 <div class="position-relative overflow-hidden rounded-xl shadow-lg transform-transition hover-scale-105 h-100">
-                    <img src="{% static 'website/images/Trust.png' %}" class="w-100 h-100 object-fit-cover" alt="" style="min-height: 200px;">
+                    <img src="{% static 'website/images/growth.avif' %}" class="w-100 h-100 object-fit-cover" alt="Innovation" style="min-height: 200px;">
                     <div class="position-absolute bottom-0 start-0 bg-black bg-opacity-40 p-3 w-100">
-                        <h4 class="text-white fw-semibold fs-6 m-0">Belief in Trust</h4>
+                        <h4 class="text-white fw-semibold fs-6 m-0">Innovation for Growth</h4>
                     </div>
                 </div>
             </div>
             
+            <!-- Vision 3 -->
             <div class="col-6 col-md-2">
                 <div class="position-relative overflow-hidden rounded-xl shadow-lg transform-transition hover-scale-105 h-100">
-                    <img src="{% static 'website/images/growth.png' %}" class="w-100 h-100 object-fit-cover" alt="" style="min-height: 200px;">
+                    <img src="{% static 'website/images/Trust.png' %}" class="w-100 h-100 object-fit-cover" alt="Community" style="min-height: 200px;">
                     <div class="position-absolute bottom-0 start-0 bg-black bg-opacity-40 p-3 w-100">
-                        <h4 class="text-white fw-semibold fs-6 m-0">Culture that Cultivates Growth</h4>
+                        <h4 class="text-white fw-semibold fs-6 m-0">Empowering Communities</h4>
                     </div>
                 </div>
             </div>
             
+            <!-- Vision 4 -->
             <div class="col-12 col-md-2">
                 <div class="position-relative overflow-hidden rounded-xl shadow-lg transform-transition hover-scale-105 h-100">
-                    <img src="{% static 'website/images/progress.png' %}" class="w-100 h-100 object-fit-cover" alt="" style="min-height: 200px;">
+                    <img src="{% static 'website/images/green.jpg' %}" class="w-100 h-100 object-fit-cover" alt="Future" style="min-height: 200px;">
                     <div class="position-absolute bottom-0 start-0 bg-black bg-opacity-40 p-3 w-100">
-                        <h4 class="text-white fw-semibold fs-6 m-0">People First, Always</h4>
+                        <h4 class="text-white fw-semibold fs-6 m-0">A Greener Future</h4>
                     </div>
                 </div>
             </div>
@@ -306,62 +353,83 @@
     </div>
 </section>
 
-    <section class="py-4 py-lg-5" style="background-color: #f8f9fa;">
+
+    <section class="py-4 py-lg-5" style="background-color: var(--color-secondary);">
     <div class="container-fluid container-lg">
-        <h3 class="fs-4 fw-bold text-gray-800 mb-4 text-center">In The News & Blogs</h3>
+        <h3 class="fs-4 fw-bold text-yellow-800 mb-4 text-center"style="color: #FFD700;">Customer Reviews & Ratings</h3>
         
         <div class="row g-4">
-            
+
+            <!-- Review 1 -->
             <div class="col-md-4">
                 <article class="bg-white p-4 rounded-xl shadow border-top border-[var(--color-primary)] h-100" 
-                    style="border-top-width: 4px !important;">
+                         style="border-top-width: 4px !important;">
                     
-                    <p class="small text-secondary mb-2">24 Jun 2025</p>
-                    <h4 class="fw-bold text-[var(--color-primary)] mb-2 fs-6">Strategic Acquisition of BioAgri's Portfolio</h4>
-                    
-                    <p class="text-secondary line-clamp-3 mb-3" style="-webkit-line-clamp: 3; display: -webkit-box; -webkit-box-orient: vertical; overflow: hidden; height: 4.5rem;">
-                        COLIX AGRO announces the successful acquisition of BioAgri's specialty product line...
+                    <div class="d-flex align-items-center mb-3">
+                        <!-- <img src="{% static 'website/images/user1.jpg' %}" alt="Reviewer" class="rounded-circle me-3" style="width: 50px; height: 50px; object-fit: cover;"> -->
+                        <div>
+                            <h6 class="fw-bold text-[var(--color-primary)] mb-0">Rahul Sharma</h6>
+                            <small class="text-secondary">Farmer, odisha</small>
+                        </div>
+                    </div>
+
+                    <!-- Star Rating -->
+                    <div class="text-[var(--color-accent)] mb-2">
+                        ★★★★★
+                    </div>
+
+                    <p class="text-secondary line-clamp-3 mb-0" style="-webkit-line-clamp: 4; display: -webkit-box; -webkit-box-orient: vertical; overflow: hidden;">
+                        “Colix Agro's fertilizers have truly improved my crop yield. The product quality and customer service are excellent.”
                     </p>
-                    
-                    <a href="#" class="mt-3 d-inline-block text-[var(--color-accent)] fw-semibold text-decoration-none hover-underline">
-                        Read More →
-                    </a>
                 </article>
             </div>
-            
+
+            <!-- Review 2 -->
             <div class="col-md-4">
                 <article class="bg-white p-4 rounded-xl shadow border-top border-[var(--color-primary)] h-100" 
-                    style="border-top-width: 4px !important;">
+                         style="border-top-width: 4px !important;">
                     
-                    <p class="small text-secondary mb-2">07 Sep 2025</p>
-                    <h4 class="fw-bold text-[var(--color-primary)] mb-2 fs-6">Q2 Earnings Report: Double-Digit Growth</h4>
-                    
-                    <p class="text-secondary line-clamp-3 mb-3" style="-webkit-line-clamp: 3; display: -webkit-box; -webkit-box-orient: vertical; overflow: hidden; height: 4.5rem;">
-                        Strong results driven by new product launches and monsoon season demand...
+                    <div class="d-flex align-items-center mb-3">
+                        <!-- <img src="{% static 'website/images/user2.jpg' %}" alt="Reviewer" class="rounded-circle me-3" style="width: 50px; height: 50px; object-fit: cover;"> -->
+                        <div>
+                            <h6 class="fw-bold text-[var(--color-primary)] mb-0">Anjali Verma</h6>
+                            <small class="text-secondary">Agri Consultant, odisha</small>
+                        </div>
+                    </div>
+
+                    <div class="text-[var(--color-accent)] mb-2">
+                        ★★★★☆
+                    </div>
+
+                    <p class="text-secondary line-clamp-3 mb-0" style="-webkit-line-clamp: 4; display: -webkit-box; -webkit-box-orient: vertical; overflow: hidden;">
+                        “Impressed by their eco-friendly solutions and scientific approach to crop nutrition. Highly recommended for sustainable farming.”
                     </p>
-                    
-                    <a href="#" class="mt-3 d-inline-block text-[var(--color-accent)] fw-semibold text-decoration-none hover-underline">
-                        Read More →
-                    </a>
                 </article>
             </div>
-            
+
+            <!-- Review 3 -->
             <div class="col-md-4">
                 <article class="bg-white p-4 rounded-xl shadow border-top border-[var(--color-primary)] h-100" 
-                    style="border-top-width: 4px !important;">
+                         style="border-top-width: 4px !important;">
                     
-                    <p class="small text-secondary mb-2">18 May 2025</p>
-                    <h4 class="fw-bold text-[var(--color-primary)] mb-2 fs-6">New Research Facility Inauguration</h4>
-                    
-                    <p class="text-secondary line-clamp-3 mb-3" style="-webkit-line-clamp: 3; display: -webkit-box; -webkit-box-orient: vertical; overflow: hidden; height: 4.5rem;">
-                        Inaugurated a new, state-of-the-art research facility dedicated to sustainable crop development...
+                    <div class="d-flex align-items-center mb-3">
+                        <!-- <img src="{% static 'website/images/user3.jpg' %}" alt="Reviewer" class="rounded-circle me-3" style="width: 50px; height: 50px; object-fit: cover;"> -->
+                        <div>
+                            <h6 class="fw-bold text-[var(--color-primary)] mb-0">Vikram Patel</h6>
+                            <small class="text-secondary">Distributor, odisha</small>
+                        </div>
+                    </div>
+
+                    <div class="text-[var(--color-accent)] mb-2">
+                        ★★★★★
+                    </div>
+
+                    <p class="text-secondary line-clamp-3 mb-0" style="-webkit-line-clamp: 4; display: -webkit-box; -webkit-box-orient: vertical; overflow: hidden;">
+                        “Colix Agro’s partnership model and timely delivery make them one of the best agricultural brands I’ve worked with.”
                     </p>
-                    
-                    <a href="#" class="mt-3 d-inline-block text-[var(--color-accent)] fw-semibold text-decoration-none hover-underline">
-                        Read More →
-                    </a>
                 </article>
             </div>
+
         </div>
     </div>
 </section>
@@ -565,5 +633,27 @@
       });
     });
   });
+
+
+document.addEventListener('DOMContentLoaded', function () {
+  const productBoxes = document.querySelectorAll('.product-box');
+  const modalProductName = document.getElementById('modalProductName');
+  const modalImage = document.getElementById('modalImage');
+  const modalPdfLink = document.getElementById('modalPdfLink');
+
+  productBoxes.forEach(box => {
+    box.addEventListener('click', function () {
+      const name = this.getAttribute('data-name');
+      const img = this.getAttribute('data-img');
+      const pdf = this.getAttribute('data-pdf');
+
+      modalProductName.textContent = name;
+      modalImage.src = img;
+      modalPdfLink.href = pdf;
+    });
+  });
+});
+
+
 </script>
 {% endblock content %}

@@ -1,6 +1,6 @@
 from django.contrib import admin
 
-from .models import ContactForm
+from .models import ContactForm, Gallery
 @admin.register(ContactForm)
 class ContactFormAdmin(admin.ModelAdmin):
     list_display = ('name', 'subject', 'status', 'created_at')
@@ -11,3 +11,6 @@ class ContactFormAdmin(admin.ModelAdmin):
 
     def has_add_permission(self, request):
         return False
+
+admin.site.register(Gallery)
+
