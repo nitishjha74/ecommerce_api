@@ -7,6 +7,7 @@ __pycache__/
 *.so
 
 <<<<<<< HEAD
+<<<<<<< HEAD
 # Django specific
 *.log
 *.pot
@@ -78,6 +79,10 @@ coverage.xml
 # Distribution / packaging
 .Python
 >>>>>>> a01fa8ff16eb92c6f2f907f54c09c92dc468cf94
+=======
+# Distribution / packaging
+.Python
+>>>>>>> a01fa8ff16eb92c6f2f907f54c09c92dc468cf94
 build/
 develop-eggs/
 dist/
@@ -90,6 +95,11 @@ parts/
 sdist/
 var/
 <<<<<<< HEAD
+<<<<<<< HEAD
+=======
+wheels/
+share/python-wheels/
+>>>>>>> a01fa8ff16eb92c6f2f907f54c09c92dc468cf94
 =======
 wheels/
 share/python-wheels/
@@ -100,10 +110,13 @@ share/python-wheels/
 MANIFEST
 
 <<<<<<< HEAD
+<<<<<<< HEAD
 # Sphinx documentation
 docs/_build/
 .venv
 =======
+=======
+>>>>>>> a01fa8ff16eb92c6f2f907f54c09c92dc468cf94
 # PyInstaller
 #  Usually these files are written by a python script from a template
 #  before PyInstaller builds the exe, so as to inject date/other infos into it.
@@ -283,4 +296,7 @@ cython_debug/
 marimo/_static/
 marimo/_lsp/
 __marimo__/
+<<<<<<< HEAD
+>>>>>>> a01fa8ff16eb92c6f2f907f54c09c92dc468cf94
+=======
 >>>>>>> a01fa8ff16eb92c6f2f907f54c09c92dc468cf94
