@@ -2,6 +2,7 @@ from pathlib import Path
 import os
 from urllib.parse import urlparse
 import ast
+from datetime import timedelta
 
 from dotenv import load_dotenv
 load_dotenv()
@@ -39,6 +40,7 @@ INSTALLED_APPS = [
     'drf_yasg',
     'rest_framework.authtoken',
     'background_task',
+    'rest_framework_simplejwt.token_blacklist',
 
     'auth_module',
     'users_module',
@@ -63,6 +65,7 @@ MIDDLEWARE = [
 
     'corsheaders.middleware.CorsMiddleware',
     "whitenoise.middleware.WhiteNoiseMiddleware",
+    
 ]
 
 ROOT_URLCONF = 'project.urls'
@@ -91,17 +94,21 @@ AUTHENTICATION_BACKENDS = [
 
 REST_FRAMEWORK = {
     'DEFAULT_AUTHENTICATION_CLASSES': (
-        'rest_framework.authentication.TokenAuthentication',
+        'rest_framework_simplejwt.authentication.JWTAuthentication',
     ),
+
+    'DEFAULT_PERMISSION_CLASSES': [
+        'rest_framework.permissions.IsAuthenticated',
+    ],
+
     'DEFAULT_THROTTLE_CLASSES': [
         'rest_framework.throttling.UserRateThrottle',
     ],
+
     'DEFAULT_THROTTLE_RATES': {
-        'user': '50/minute',  # Limit each user to 5 requests per minute
+        'user': '50/minute',
     },
-    'DEFAULT_PERMISSION_CLASSES': [
-        'rest_framework.permissions.IsAuthenticated',  # require login for all APIs
-    ],
+
     'EXCEPTION_HANDLER': 'common.custom_exception_handler.custom_exception_handler',
 }
 
@@ -268,3 +275,16 @@ AWS_REGION_NAME = "ap-south-1"
 
 # sqs queue name
 BASANTI_SHOPEE_RAW_INCCOMING_QUEQE_DATA = "basanti_shopee_raw_inccoming_queqe_data.fifo"
+
+
+
+SIMPLE_JWT = {
+    "ACCESS_TOKEN_LIFETIME": timedelta(minutes=60),
+    "REFRESH_TOKEN_LIFETIME": timedelta(days=1),
+
+    "AUTH_HEADER_TYPES": ("Bearer",),
+    "AUTH_TOKEN_CLASSES": ("rest_framework_simplejwt.tokens.AccessToken",),
+
+    "BLACKLIST_AFTER_ROTATION": True,
+    "ROTATE_REFRESH_TOKENS": True,
+}

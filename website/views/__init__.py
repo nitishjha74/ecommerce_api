@@ -1,4 +1,4 @@
-from .views import IndexView, ProductListView, ContactPOSTView, ContactList, DistributerList, AboutView, CareerView
+from .views import IndexView, ProductListView, ContactPOSTView, ContactList, DistributerList, AboutView, CareerView, ProductDetailView, WishlistView, CartView
 from website.views.gallery import GalleryView, GalleryManagement
 
 __all__ = [
@@ -10,5 +10,8 @@ __all__ = [
     'ContactPOSTView',
     'ContactList',
     'GalleryManagement',
-    'DistributerList'
+    'DistributerList',
+    'ProductDetailView',
+    'WishlistView',
+    'CartView',
 ]

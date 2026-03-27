@@ -1,659 +1,274 @@
 {% extends 'website/starter.html' %}
 {% load static %}
-{% block page_title %}Transforming Agriculture{% endblock page_title %}
+
+{% block page_title %}Home{% endblock %}
 
 {% block content %}
-  <main >
-    <!-- HERO -->
-   <section class="hero-bg position-relative">
-            <img src="https://images.unsplash.com/photo-1501004318641-b39e6451bec6?q=80&w=1600&auto=format&fit=crop"
-                alt="field" class="position-absolute top-0 start-0 w-100 h-100 object-fit-cover opacity-75" style="z-index: -1;">
-            <div class="overlay"></div>
+<section class="hero-organic">
+    <div class="container">
+        <div class="row align-items-center g-4">
+            <div class="col-lg-6">
+                <div class="hero-copy">
+                    <span class="hero-badge"><i class="fa-solid fa-leaf"></i> 100% Organic • Same day delivery</span>
+                    <h1><span>Organic</span> Foods at your Doorsteps</h1>
+                    <p>Fresh vegetables, fruits, dairy, and pantry essentials sourced with care and delivered faster.</p>
 
-            <div class="position-relative container-fluid container-lg py-5" style="z-index: 20;">
-                <div class="row align-items-center py-5 g-5">
-                    
-                    <div class="col-md-6 text-white" data-aos="fade-right" data-aos-duration="1100">
-                        <h1 class="text-4xl text-sm-5xl text-md-6xl mb-4 fw-bolder" style="font-family:'Playfair Display', serif; line-height: 1.25;">
-                            Transforming Agriculture<br/>Through Innovation
-                        </h1>
-                        <p class="fs-5 opacity-90 mb-4 pb-2" style="max-width: 500px;">
-                            Harnessing technology and sustainable practices to deliver smarter crop care solutions that increase yields and support farmers.
-                        </p>
-
-                        <!-- <div class="d-flex flex-wrap gap-3">
-                            <a href="#about" class="btn-solid-brown d-inline-flex align-items-center" data-aos="zoom-in" data-aos-delay="200">
-                                About Company
-                            </a>
-                            <a href="#portfolio" class="btn-outline-gold d-inline-flex align-items-center" data-aos="zoom-in" data-aos-delay="350">
-                                Browse Products
-                            </a>
-                        </div> -->
+                    <div class="hero-actions">
+                        <a href="{% url 'website:product_list' %}" class="btn btn-success btn-hero">Start Shopping</a>
+                        <a href="{% url 'website:about' %}" class="btn btn-dark btn-hero btn-hero-secondary">Join Now</a>
                     </div>
 
-                    <div class="col-md-6 d-flex justify-content-center justify-content-md-end" data-aos="fade-left" data-aos-duration="1100">
-                        <div class="hero-figure position-relative rounded-circle overflow-hidden transform-transition hover-scale-105" style="width: 100%; max-width: 350px; height: 350px;">
-                            <img id="hero-rotating-image" src="{% static 'website/images/42.jpg' %}" alt="Community Empowerment" loading="lazy"
-                                class="w-100 h-100 object-fit-cover rounded-circle transition-all duration-700 ease-in-out">
-                        </div>
+                    <div class="stats mt-4">
+                        <div><strong>14k+</strong><br>Products</div>
+                        <div><strong>50k+</strong><br>Customers</div>
+                        <div><strong>10+</strong><br>Stores</div>
                     </div>
                 </div>
             </div>
 
-            <div class="position-absolute bottom-0 start-50 translate-middle-x pb-4" style="z-index: 30;">
-                <a href="#about" class="scroll-down" aria-label="Scroll down">
-                    <div class="scroll-dot"></div>
+            <div class="col-lg-6">
+                <div class="hero-visual">
+                    <img src="{% static 'website/images/green.jpg' %}" class="img-fluid" alt="Organic groceries">
+                    <div class="hero-floating-card">
+                        <small>Today’s Pick</small>
+                        <h5>Fresh harvest box</h5>
+                        <p>Seasonal vegetables directly from local farms.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="features-strip">
+    <div class="container">
+        <div class="features-grid">
+            <div class="feature-box">
+                <span class="feature-icon"><i class="fa-solid fa-seedling"></i></span>
+                <div>
+                    <h6>Fresh from farm</h6>
+                    <p>Picked daily and packed with care.</p>
+                </div>
+            </div>
+            <div class="feature-box dark">
+                <span class="feature-icon"><i class="fa-solid fa-leaf"></i></span>
+                <div>
+                    <h6>100% Organic</h6>
+                    <p>Certified quality and natural goodness.</p>
+                </div>
+            </div>
+            <div class="feature-box orange">
+                <span class="feature-icon"><i class="fa-solid fa-truck-fast"></i></span>
+                <div>
+                    <h6>Free delivery</h6>
+                    <p>On eligible orders across your city.</p>
+                </div>
+            </div>
+            <div class="feature-box light">
+                <span class="feature-icon"><i class="fa-solid fa-store"></i></span>
+                <div>
+                    <h6>Trusted stores</h6>
+                    <p>Curated sellers and local partners.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="section">
+    <div class="container">
+        <div class="section-head">
+            <div>
+                <span class="section-tag">Categories</span>
+                <h4>Shop by department</h4>
+            </div>
+        </div>
+
+        <div class="category-row">
+            <a href="{% url 'website:product_list' %}" class="category-item">
+                <div class="category-thumb"><img src="{% static 'website/images/2.png' %}" alt="Vegetables"></div>
+                <p>Vegetables</p>
+            </a>
+            <a href="{% url 'website:product_list' %}" class="category-item">
+                <div class="category-thumb"><img src="{% static 'website/images/3.png' %}" alt="Fruits"></div>
+                <p>Fruits</p>
+            </a>
+            <a href="{% url 'website:product_list' %}" class="category-item">
+                <div class="category-thumb"><img src="{% static 'website/images/11.png' %}" alt="Dairy"></div>
+                <p>Dairy</p>
+            </a>
+            <a href="{% url 'website:product_list' %}" class="category-item">
+                <div class="category-thumb"><img src="{% static 'website/images/growth.png' %}" alt="Bread"></div>
+                <p>Bread</p>
+            </a>
+            <a href="{% url 'website:product_list' %}" class="category-item">
+                <div class="category-thumb"><img src="{% static 'website/images/progress.png' %}" alt="Beverages"></div>
+                <p>Beverages</p>
+            </a>
+            <a href="{% url 'website:product_list' %}" class="category-item">
+                <div class="category-thumb"><img src="{% static 'website/images/Trust.png' %}" alt="Snacks"></div>
+                <p>Snacks</p>
+            </a>
+        </div>
+    </div>
+</section>
+
+<section class="section section-soft">
+    <div class="container">
+        <div class="section-head">
+            <div>
+                <span class="section-tag">Curated Picks</span>
+                <h4>Best selling products</h4>
+            </div>
+        </div>
+
+        <div class="row g-4">
+            {% for i in "1234" %}
+            <div class="col-md-6 col-xl-3">
+                <div class="product-card">
+                    <span class="product-badge">15% Off</span>
+                    <a href="{% url 'website:wishlist' %}" class="wishlist-btn"><i class="fa-regular fa-heart"></i></a>
+                    <a href="{% url 'website:product_list' %}" class="product-link-wrap">
+                        <div class="product-image-wrap">
+                            <img src="{% static 'website/images/green.png' %}" alt="Product">
+                            <div class="quick-view">Quick view</div>
+                        </div>
+                    </a>
+                    <small class="product-category">Fresh grocery</small>
+                    <h6><a href="{% url 'website:product_list' %}" class="product-title-link">Farm Fresh Organic Pack</a></h6>
+                    <div class="product-rating">
+                        <i class="fa-solid fa-star"></i>
+                        <i class="fa-solid fa-star"></i>
+                        <i class="fa-solid fa-star"></i>
+                        <i class="fa-solid fa-star"></i>
+                        <i class="fa-solid fa-star"></i>
+                        <span>4.8</span>
+                    </div>
+                    <div class="product-bottom">
+                        <p>₹499 <span>₹699</span></p>
+                        <a href="{% url 'website:cart' %}" class="add-cart-btn">Add to cart</a>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+<section class="section">
+    <div class="container">
+        <div class="row g-4 align-items-stretch">
+            <div class="col-lg-6">
+                <div class="promo promo-sale large">
+                    <span>Weekend Sale</span>
+                    <h3>Items on SALE</h3>
+                    <p>Fresh fruits and grocery essentials with exciting discounts.</p>
+                    <a href="{% url 'website:product_list' %}">Explore deals</a>
+                </div>
+            </div>
+
+            <div class="col-lg-6">
+                <div class="promo promo-combo small">
+                    <span>Combo Offers</span>
+                    <h3>Breakfast bundle savings</h3>
+                </div>
+                <div class="promo promo-coupon small mt-4">
+                    <span>Discount Coupons</span>
+                    <h3>Save on your next order</h3>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="section section-soft">
+    <div class="container">
+        <div class="section-head">
+            <div>
+                <span class="section-tag">Featured</span>
+                <h4>Featured products</h4>
+            </div>
+        </div>
+
+        <div class="row g-4">
+            {% for i in "123456" %}
+            <div class="col-6 col-md-4 col-xl-2">
+                <a href="{% url 'website:product_list' %}" class="product-card small product-card-link">
+                    <div class="product-image-wrap compact">
+                        <img src="{% static 'website/images/42.jpg' %}" alt="Featured item">
+                    </div>
+                    <small class="product-category">Organic</small>
+                    <p>Featured Item</p>
                 </a>
             </div>
-        </section>
-        <section id="about" class="bg-white py-5">
-            <div class="container-fluid container-lg">
-                <div class="row align-items-center g-5">
-                    
-                    <div class="col-md-6" data-aos="fade-up" data-aos-duration="900">
-                        <h2 class="fs-3 fw-bolder text-[var(--color-primary)] mb-3" style="font-family:'Playfair Display', serif;">
-                            About COLIX AGRO
-                        </h2>
-                        <p class="text-secondary mb-3">
-                            <strong>COLIX AGRO</strong> stands at the forefront of India’s agricultural transformation — blending science, innovation, and dedication to empower farmers with smarter, sustainable, and more productive farming solutions.
-                        </p>
-                        <p class="text-secondary mb-4 pb-2">
-                            From high-quality crop protection products to advanced nutritional solutions, we ensure every cultivator gains access to modern technologies that enhance yield, preserve soil health, and build long-term prosperity.
-                        </p>
-
-                        <div class="row g-4">
-                            <div class="col-sm-6">
-                                <div class="utility-card p-4 bg-light rounded-xl shadow-sm hover-shadow-md transition h-100" data-aos="fade-right" data-aos-delay="120">
-                                    <i data-lucide="leaf" class="text-[var(--color-accent)] mb-2" style="width: 24px; height: 24px;"></i>
-                                    <h4 class="fw-semibold text-[var(--color-primary)] fs-6">Sustainable R&D</h4>
-                                    <p class="small mt-2 text-secondary">
-                                        Developing eco-friendly crop protection and nutrition technologies that drive growth responsibly.
-                                    </p>
-                                </div>
-                            </div>
-                            <div class="col-sm-6">
-                                <div class="utility-card p-4 bg-light rounded-xl shadow-sm hover-shadow-md transition h-100" data-aos="fade-left" data-aos-delay="180">
-                                    <i data-lucide="users" class="text-[var(--color-accent)] mb-2" style="width: 24px; height: 24px;"></i>
-                                    <h4 class="fw-semibold text-[var(--color-primary)] fs-6">Community Focus</h4>
-                                    <p class="small mt-2 text-secondary">
-                                        Empowering farmers through field training, awareness programs, and technical support.
-                                    </p>
-                                </div>
-                            </div>
-                        </div>
-
-                        <div class="mt-4 pt-2">
-                            <a href="{% url 'website:about' %}" 
-                                class="d-inline-block px-4 py-2 bg-[var(--color-accent)] text-white fw-medium rounded-pill shadow-md hover-bg-primary transition duration-300 text-decoration-none">
-                                Read More
-                            </a>
-                        </div>
-                    </div>
-
-                    <div class="col-md-6" data-aos="zoom-in" data-aos-duration="900">
-                        <img src="{% static 'website/images/2.png' %}" 
-                            alt="Colix Agro Research" 
-                            class="rounded-xl shadow-lg object-fit-cover w-100" style="height: 320px;" />
-                    </div>
-
-                </div>
-            </div>
-        </section>
-   
-
-    <section id="navratna" class="bg-white py-5">
-    <div class="container-fluid container-lg text-center">
-        <h2 class="fs-3 fw-bolder text-[var(--color-primary)] mb-2" data-aos="fade-up">Our Navratna</h2>
-        <p class="fs-5 text-[var(--color-secondary)] opacity-90 mb-5 pb-3" data-aos="fade-up" data-aos-delay="150">The nine pillars supporting our commitment to agriculture.</p>
-
-        <div class="row row-cols-2 row-cols-sm-3 row-cols-lg-9 g-3">
-            
-            <div class="col">
-                <div class="utility-card p-4 text-center h-100" data-aos="zoom-in" data-aos-delay="100">
-                    <i data-lucide="leaf" class="mx-auto mb-2 text-[var(--color-accent)]" style="width: 32px; height: 32px;"></i>
-                    <p class="small fw-semibold text-[var(--color-primary)]">R&D</p>
-                </div>
-            </div>
-            
-            <div class="col">
-                <div class="utility-card p-4 text-center h-100" data-aos="zoom-in" data-aos-delay="150">
-                    <i data-lucide="factory" class="mx-auto mb-2 text-[var(--color-accent)]" style="width: 32px; height: 32px;"></i>
-                    <p class="small fw-semibold text-[var(--color-primary)]">Manufacturing</p>
-                </div>
-            </div>
-            
-            <div class="col">
-                <div class="utility-card p-4 text-center h-100" data-aos="zoom-in" data-aos-delay="200">
-                    <i data-lucide="store" class="mx-auto mb-2 text-[var(--color-accent)]" style="width: 32px; height: 32px;"></i>
-                    <p class="small fw-semibold text-[var(--color-primary)]">Distribution</p>
-                </div>
-            </div>
-            
-            <div class="col">
-                <div class="utility-card p-4 text-center h-100" data-aos="zoom-in" data-aos-delay="250">
-                    <i data-lucide="award" class="mx-auto mb-2 text-[var(--color-accent)]" style="width: 32px; height: 32px;"></i>
-                    <p class="small fw-semibold text-[var(--color-primary)]">Quality</p>
-                </div>
-            </div>
-            
-            <div class="col">
-                <div class="utility-card p-4 text-center h-100" data-aos="zoom-in" data-aos-delay="300">
-                    <i data-lucide="users" class="mx-auto mb-2 text-[var(--color-accent)]" style="width: 32px; height: 32px;"></i>
-                    <p class="small fw-semibold text-[var(--color-primary)]">Human Capital</p>
-                </div>
-            </div>
-            
-            <div class="col">
-                <div class="utility-card p-4 text-center h-100" data-aos="zoom-in" data-aos-delay="350">
-                    <i data-lucide="heart" class="mx-auto mb-2 text-[var(--color-accent)]" style="width: 32px; height: 32px;"></i>
-                    <p class="small fw-semibold text-[var(--color-primary)]">CSR</p>
-                </div>
-            </div>
-            
-            <div class="col">
-                <div class="utility-card p-4 text-center h-100" data-aos="zoom-in" data-aos-delay="400">
-                    <i data-lucide="bar-chart-3" class="mx-auto mb-2 text-[var(--color-accent)]" style="width: 32px; height: 32px;"></i>
-                    <p class="small fw-semibold text-[var(--color-primary)]">Financial Strength</p>
-                </div>
-            </div>
-            
-            <div class="col">
-                <div class="utility-card p-4 text-center h-100" data-aos="zoom-in" data-aos-delay="450">
-                    <i data-lucide="trending-up" class="mx-auto mb-2 text-[var(--color-accent)]" style="width: 32px; height: 32px;"></i>
-                    <p class="small fw-semibold text-[var(--color-primary)]">Market Reach</p>
-                </div>
-            </div>
-            
-            <div class="col">
-                <div class="utility-card p-4 text-center h-100" data-aos="zoom-in" data-aos-delay="500">
-                    <i data-lucide="shield-check" class="mx-auto mb-2 text-[var(--color-accent)]" style="width: 32px; height: 32px;"></i>
-                    <p class="small fw-semibold text-[var(--color-primary)]">Compliance</p>
-                </div>
-            </div>
-            
+            {% endfor %}
         </div>
     </div>
 </section>
 
-    <section id="portfolio" class="py-5" style="background-color: var(--color-secondary);">
-        <div class="container-fluid container-lg text-center">
-            <h2 class="fs-3 fw-bolder text-white mb-3" data-aos="fade-up">Our Portfolio</h2>
-            <p class="text-yellow-100 mb-10 !important">Leading products for all your crop protection needs.</p>
-
-            <div class="d-flex flex-wrap justify-content-center gap-4">
-                
-                <div class="utility-card p-4 d-flex flex-column align-items-center justify-content-center" 
-                    style="width: 144px; height: 144px;" data-aos="fade-up" data-aos-delay="120">
-                    <i data-lucide="bug" class="mb-2 text-[var(--color-primary)]" style="width: 40px; height: 40px;"></i>
-                    <p class="small fw-semibold text-[var(--color-text-dark)] m-0">Insecticides</p>
-                </div>
-                
-                <div class="utility-card p-4 d-flex flex-column align-items-center justify-content-center" 
-                    style="width: 144px; height: 144px;" data-aos="fade-up" data-aos-delay="180">
-                    <i data-lucide="zap" class="mb-2 text-[var(--color-primary)]" style="width: 40px; height: 40px;"></i>
-                    <p class="small fw-semibold text-[var(--color-text-dark)] m-0">Herbicides</p>
-                </div>
-                
-                <div class="utility-card p-4 d-flex flex-column align-items-center justify-content-center" 
-                    style="width: 144px; height: 144px;" data-aos="fade-up" data-aos-delay="240">
-                    <i data-lucide="droplets" class="mb-2 text-[var(--color-primary)]" style="width: 40px; height: 40px;"></i>
-                    <p class="small fw-semibold text-[var(--color-text-dark)] m-0">Fungicides</p>
-                </div>
-                
-                <div class="utility-card p-4 d-flex flex-column align-items-center justify-content-center" 
-                    style="width: 144px; height: 144px;" data-aos="fade-up" data-aos-delay="300">
-                    <i data-lucide="seedling" class="mb-2 text-[var(--color-primary)]" style="width: 40px; height: 40px;"></i>
-                    <p class="small fw-semibold text-[var(--color-text-dark)] m-0">PGR / Nutrients</p>
-                </div>
-                
-                <div class="utility-card p-4 d-flex flex-column align-items-center justify-content-center" 
-                    style="width: 144px; height: 144px;" data-aos="fade-up" data-aos-delay="360">
-                    <i data-lucide="leaf" class="mb-2 text-[var(--color-primary)]" style="width: 40px; height: 40px;"></i>
-                    <p class="small fw-semibold text-[var(--color-text-dark)] m-0">Bio-Solutions</p>
-                </div>
-                
+<section class="newsletter">
+    <div class="container">
+        <div class="newsletter-box text-center">
+            <span class="section-tag light">Newsletter</span>
+            <h3>Get 25% Discount</h3>
+            <p>Join our community for fresh offers, healthy tips, and exclusive member savings.</p>
+            <div class="newsletter-form">
+                <input type="text" placeholder="Your name">
+                <input type="email" placeholder="Enter email">
+                <button class="btn btn-success">Submit</button>
             </div>
         </div>
-    </section>
-
-
-        
-<section class="bg-white py-4 py-lg-5">
-  <div class="container-fluid container-lg text-center">
-    <h3 class="fs-4 fw-bold text-[var(--color-primary)] mb-4" data-aos="fade-up">Our Products</h3>
-
-    <div class="d-flex flex-wrap justify-content-center align-items-center gap-4 gap-md-5">
-
-      <!-- Product 1 -->
-      <div class="p-2 bg-white rounded shadow-sm product-box" 
-           data-bs-toggle="modal" 
-           data-bs-target="#productModal" 
-           data-pdf="{% static 'website/pdf/product1.pdf' %}" 
-           data-name="Product 1" 
-           data-img="{% static 'website/images/products/product1.jpeg' %}"
-           style="width: 140px; cursor: pointer;">
-        <img src="{% static 'website/images/products/product1.jpeg' %}" alt="Product 1" 
-             class="img-fluid rounded" 
-             style="height: 120px; object-fit: contain;">
-        <p class="mt-2 small text-[var(--color-primary)] fw-semibold">Product 1</p>
-      </div>
-
-      <!-- Product 2 -->
-      <div class="p-2 bg-white rounded shadow-sm product-box" 
-           data-bs-toggle="modal" 
-           data-bs-target="#productModal" 
-           data-pdf="{% static 'website/pdf/stickall.pdf' %}" 
-           data-name="Product 2" 
-           data-img="{% static 'website/images/products/product2.jpg' %}"
-           style="width: 140px; cursor: pointer;">
-        <img src="{% static 'website/images/products/product2.jpg' %}" alt="Product 2" 
-             class="img-fluid rounded" 
-             style="height: 120px; object-fit: contain;">
-        <p class="mt-2 small text-[var(--color-primary)] fw-semibold">Product 2</p>
-      </div>
-
-      <!-- Product 3 -->
-      <div class="p-2 bg-white rounded shadow-sm product-box" 
-           data-bs-toggle="modal" 
-           data-bs-target="#productModal" 
-           data-pdf="{% static 'website/pdf/product3.pdf' %}" 
-           data-name="Product 3" 
-           data-img="{% static 'website/images/products/product3.jpeg' %}"
-           style="width: 140px; cursor: pointer;">
-        <img src="{% static 'website/images/products/product3.jpeg' %}" alt="Product 3" 
-             class="img-fluid rounded" 
-             style="height: 120px; object-fit: contain;">
-        <p class="mt-2 small text-[var(--color-primary)] fw-semibold">Product 3</p>
-      </div>
-
     </div>
-  </div>
 </section>
 
-<!-- Modal -->
-<div class="modal fade" id="productModal" tabindex="-1" aria-labelledby="productModalLabel" aria-hidden="true">
-  <div class="modal-dialog modal-dialog-centered">
-    <div class="modal-content rounded-3">
-      <div class="modal-header">
-        <h5 class="modal-title fw-bold" id="productModalLabel">Product Details</h5>
-        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
-      </div>
-      <div class="modal-body text-center">
-        <img id="modalImage" src="" alt="Product" class="img-fluid rounded mb-3" style="max-height: 200px; object-fit: contain;">
-        <h6 id="modalProductName" class="fw-semibold mb-3 text-[var(--color-primary)]"></h6>
-        <a id="modalPdfLink" href="#" target="_blank" class="btn btn-success">Open PDF</a>
-      </div>
-    </div>
-  </div>
-</div>
-
-
-
-   <!-- <section class="py-4 py-lg-5" style="background-color: var(--color-primary);">
-    <div class="container-fluid container-lg text-center">
-        <h3 class="fs-4 fw-bold text-white mb-3">Investor Resources</h3>
-        
-        <p class="text-yellow-100 mb-4 mx-auto" style="max-width: 600px;">
-            Key reports, meetings and statutory disclosures available for shareholders and stakeholders.
-        </p>
-        
-        <div class="d-flex justify-content-center gap-3">
-            <a href="#" class="btn-outline-gold">View Reports</a>
-            <a href="#" class="btn-solid-brown">Investor Portal</a>
+<section class="section">
+    <div class="container">
+        <div class="section-head">
+            <div>
+                <span class="section-tag">Most Popular</span>
+                <h4>Most popular products</h4>
+            </div>
         </div>
-    </div>
-</section> -->
 
-    <section class="bg-white py-4 py-lg-5">
-    <div class="container-fluid container-lg">
-        <h3 class="fs-4 fw-bold text-[var(--color-primary)] mb-4 text-center">Our Vision</h3>
-        
         <div class="row g-4">
-            
-            <!-- Vision 1 -->
-            <div class="col-12 col-md-6">
-                <div class="position-relative overflow-hidden rounded-xl shadow-lg transform-transition hover-scale-105 h-100">
-                    <img src="{% static 'website/images/progress.png' %}" class="w-100 h-100 object-fit-cover" alt="Sustainable Agriculture" style="min-height: 200px;">
-                    <div class="position-absolute bottom-0 start-0 bg-black bg-opacity-40 p-3 w-100">
-                        <h4 class="text-white fw-semibold fs-6 m-0">Driving Sustainable Agriculture</h4>
+            {% for i in "123456" %}
+            <div class="col-6 col-md-4 col-xl-2">
+                <a href="{% url 'website:product_list' %}" class="product-card small product-card-link">
+                    <div class="product-image-wrap compact">
+                        <img src="{% static 'website/images/growth.avif' %}" alt="Popular item">
                     </div>
-                </div>
+                    <small class="product-category">Popular</small>
+                    <p>Popular Item</p>
+                </a>
             </div>
-            
-            <!-- Vision 2 -->
-            <div class="col-6 col-md-2">
-                <div class="position-relative overflow-hidden rounded-xl shadow-lg transform-transition hover-scale-105 h-100">
-                    <img src="{% static 'website/images/growth.avif' %}" class="w-100 h-100 object-fit-cover" alt="Innovation" style="min-height: 200px;">
-                    <div class="position-absolute bottom-0 start-0 bg-black bg-opacity-40 p-3 w-100">
-                        <h4 class="text-white fw-semibold fs-6 m-0">Innovation for Growth</h4>
-                    </div>
-                </div>
-            </div>
-            
-            <!-- Vision 3 -->
-            <div class="col-6 col-md-2">
-                <div class="position-relative overflow-hidden rounded-xl shadow-lg transform-transition hover-scale-105 h-100">
-                    <img src="{% static 'website/images/Trust.png' %}" class="w-100 h-100 object-fit-cover" alt="Community" style="min-height: 200px;">
-                    <div class="position-absolute bottom-0 start-0 bg-black bg-opacity-40 p-3 w-100">
-                        <h4 class="text-white fw-semibold fs-6 m-0">Empowering Communities</h4>
-                    </div>
-                </div>
-            </div>
-            
-            <!-- Vision 4 -->
-            <div class="col-12 col-md-2">
-                <div class="position-relative overflow-hidden rounded-xl shadow-lg transform-transition hover-scale-105 h-100">
-                    <img src="{% static 'website/images/green.jpg' %}" class="w-100 h-100 object-fit-cover" alt="Future" style="min-height: 200px;">
-                    <div class="position-absolute bottom-0 start-0 bg-black bg-opacity-40 p-3 w-100">
-                        <h4 class="text-white fw-semibold fs-6 m-0">A Greener Future</h4>
-                    </div>
-                </div>
-            </div>
+            {% endfor %}
         </div>
     </div>
 </section>
 
+<section class="section section-soft">
+    <div class="container">
+        <div class="section-head">
+            <div>
+                <span class="section-tag">Blog</span>
+                <h4>Our Recent Blog</h4>
+            </div>
+        </div>
 
-    <section class="py-4 py-lg-5" style="background-color: var(--color-secondary);">
-    <div class="container-fluid container-lg">
-        <h3 class="fs-4 fw-bold text-yellow-800 mb-4 text-center"style="color: #FFD700;">Customer Reviews & Ratings</h3>
-        
         <div class="row g-4">
-
-            <!-- Review 1 -->
+            {% for i in "123" %}
             <div class="col-md-4">
-                <article class="bg-white p-4 rounded-xl shadow border-top border-[var(--color-primary)] h-100" 
-                         style="border-top-width: 4px !important;">
-                    
-                    <div class="d-flex align-items-center mb-3">
-                        <!-- <img src="{% static 'website/images/user1.jpg' %}" alt="Reviewer" class="rounded-circle me-3" style="width: 50px; height: 50px; object-fit: cover;"> -->
-                        <div>
-                            <h6 class="fw-bold text-[var(--color-primary)] mb-0">Rahul Sharma</h6>
-                            <small class="text-secondary">Farmer, odisha</small>
-                        </div>
-                    </div>
-
-                    <!-- Star Rating -->
-                    <div class="text-[var(--color-accent)] mb-2">
-                        ★★★★★
-                    </div>
-
-                    <p class="text-secondary line-clamp-3 mb-0" style="-webkit-line-clamp: 4; display: -webkit-box; -webkit-box-orient: vertical; overflow: hidden;">
-                        “Colix Agro's fertilizers have truly improved my crop yield. The product quality and customer service are excellent.”
-                    </p>
-                </article>
-            </div>
-
-            <!-- Review 2 -->
-            <div class="col-md-4">
-                <article class="bg-white p-4 rounded-xl shadow border-top border-[var(--color-primary)] h-100" 
-                         style="border-top-width: 4px !important;">
-                    
-                    <div class="d-flex align-items-center mb-3">
-                        <!-- <img src="{% static 'website/images/user2.jpg' %}" alt="Reviewer" class="rounded-circle me-3" style="width: 50px; height: 50px; object-fit: cover;"> -->
-                        <div>
-                            <h6 class="fw-bold text-[var(--color-primary)] mb-0">Anjali Verma</h6>
-                            <small class="text-secondary">Agri Consultant, odisha</small>
-                        </div>
-                    </div>
-
-                    <div class="text-[var(--color-accent)] mb-2">
-                        ★★★★☆
-                    </div>
-
-                    <p class="text-secondary line-clamp-3 mb-0" style="-webkit-line-clamp: 4; display: -webkit-box; -webkit-box-orient: vertical; overflow: hidden;">
-                        “Impressed by their eco-friendly solutions and scientific approach to crop nutrition. Highly recommended for sustainable farming.”
-                    </p>
-                </article>
-            </div>
-
-            <!-- Review 3 -->
-            <div class="col-md-4">
-                <article class="bg-white p-4 rounded-xl shadow border-top border-[var(--color-primary)] h-100" 
-                         style="border-top-width: 4px !important;">
-                    
-                    <div class="d-flex align-items-center mb-3">
-                        <!-- <img src="{% static 'website/images/user3.jpg' %}" alt="Reviewer" class="rounded-circle me-3" style="width: 50px; height: 50px; object-fit: cover;"> -->
-                        <div>
-                            <h6 class="fw-bold text-[var(--color-primary)] mb-0">Vikram Patel</h6>
-                            <small class="text-secondary">Distributor, odisha</small>
-                        </div>
-                    </div>
-
-                    <div class="text-[var(--color-accent)] mb-2">
-                        ★★★★★
-                    </div>
-
-                    <p class="text-secondary line-clamp-3 mb-0" style="-webkit-line-clamp: 4; display: -webkit-box; -webkit-box-orient: vertical; overflow: hidden;">
-                        “Colix Agro’s partnership model and timely delivery make them one of the best agricultural brands I’ve worked with.”
-                    </p>
-                </article>
-            </div>
-
-        </div>
-    </div>
-</section>
-
-   <section id="contact" class="bg-white py-5">
-    <div class="container-fluid container-lg" style="max-width: 960px;">
-        <div class="text-center mb-5">
-            <h3 class="fs-4 fw-bold text-[var(--color-primary)]">Contact Us</h3>
-            <p class="text-secondary">Have a question or need support? Fill out the form and our team will get back to you.</p>
-        </div>
-
-        <div class="row g-4 align-items-start">
-            
-            <div class="col-md-6">
-                <form id="contact-form" 
-      method="POST" 
-      action="{% url 'website:contact' %}" 
-      class="bg-white p-4 rounded-xl shadow-lg h-100" 
-      data-aos="fade-up">
-
-  {% csrf_token %}
-  
-  <div class="row g-3">
-    <div class="col-12">
-      <input required name="name" placeholder="Your name" 
-        class="input-shadow form-control rounded-md border border-gray-200 px-3 py-2" />
-    </div>
-
-    <div class="col-12">
-      <input required type="email" name="email" placeholder="Email address" 
-        class="input-shadow form-control rounded-md border border-gray-200 px-3 py-2" />
-    </div>
-
-    <div class="col-12">
-      <input name="phone" placeholder="Phone (optional)" 
-        class="input-shadow form-control rounded-md border border-gray-200 px-3 py-2" />
-    </div>
-
-    <!-- ✅ Added subject input to match Django form -->
-    <div class="col-12">
-      <input required name="subject" placeholder="Subject"
-        class="input-shadow form-control rounded-md border border-gray-200 px-3 py-2" />
-    </div>
-
-    <div class="col-12">
-      <textarea name="message" required minlength="10"
-        placeholder="Tell us more..." rows="5"
-        class="input-shadow form-control rounded-md border border-gray-200 px-3 py-2"></textarea>
-    </div>
-
-    <div class="col-12 d-flex align-items-center justify-content-between pt-2">
-      <button type="submit" class="btn-solid-brown">Send Message</button>
-      <p class="small text-secondary m-0">We respond within 48 hrs</p>
-    </div>
-  </div>
-</form>
-
-            </div>
-
-            <div class="col-md-6" data-aos="fade-left">
-                <div class="d-grid gap-4">
-                    
-                    <div class="p-4 rounded-xl text-white shadow-lg" style="background-color: var(--color-secondary);">
-                        <h4 class="fs-6 fw-semibold mb-1">Head Office</h4>
-                        <p class="small opacity-90 mb-2">
-                            Floor No.: PLOT NO-541/2313<br>
-                            Building No./Flat No.: KHATA NO-859/386<br>
-                            Road/Street: Biju Expressway<br>
-                            City/Town/Village: Dhamanahandi<br>
-                            District: Koraput<br>
-                            State: Odisha<br>
-                            PIN Code: 764058
-                        </p>
-                        <p class="small mt-3 mb-1"><strong>Email:</strong> colixagro@gmail.com</p>
-                        <p class="small m-0"><strong>Phone:</strong> +91 8658177577 , +91 9348524730</p>
-                    </div>
-
-                    <div class="p-4 rounded-xl bg-white shadow-lg">
-                        <h4 class="fs-6 fw-semibold mb-1">Working Hours</h4>
-                        <p class="small text-secondary m-0">Mon - Fri: 9:00 AM - 6:00 PM</p>
-                        <p class="small text-secondary m-0">Support: support@colixagro.com</p>
-                    </div>
-
-                    <div class="p-4 rounded-xl bg-white shadow-lg">
-                        <h4 class="fs-6 fw-semibold mb-1">Follow Us</h4>
-                        <div class="d-flex align-items-center gap-3 mt-2">
-                            <a href="https://www.facebook.com/share/17FZwSauSb" class="text-secondary hover-text-accent">
-                                <i data-lucide="facebook" style="width: 20px; height: 20px;"></i>
-                            </a>
-                            <a href="https://www.instagram.com/colixagro" class="text-secondary hover-text-accent">
-                                <i data-lucide="instagram" style="width: 20px; height: 20px;"></i>
-                            </a>
-                            <a href="https://www.linkedin.com/in/colix-agro-89756b386" class="text-secondary hover-text-accent">
-                                <i data-lucide="linkedin" style="width: 20px; height: 20px;"></i>
-                            </a>
-                        </div>
+                <div class="blog-card">
+                    <img src="{% static 'website/images/green.jpg' %}" alt="Blog image">
+                    <div class="blog-content">
+                        <h6>Healthy grocery habits for every home</h6>
+                        <p>Discover simple ways to choose better produce and build a healthier weekly shopping routine.</p>
+                        <a href="{% url 'website:about' %}">Read more</a>
                     </div>
                 </div>
             </div>
-            
+            {% endfor %}
         </div>
     </div>
 </section>
-  </main>
-
-  <!-- SCRIPTS -->
-<script>
-   document.addEventListener("DOMContentLoaded", () => {
-  const form = document.querySelector("#contact-form");
-
-  form.addEventListener("submit", async function (e) {
-    e.preventDefault(); // stop the browser from reloading the page
-
-    const formData = new FormData(form);
-    const csrfToken = form.querySelector("[name=csrfmiddlewaretoken]").value; // ✅ get CSRF token from form
-
-    try {
-      const response = await fetch(form.action, {
-        method: "POST",
-        body: formData,
-        headers: { "X-CSRFToken": csrfToken }
-      });
-
-      const result = await response.json();
-
-      // ✅ Remove old message if any
-      const oldMsg = form.querySelector(".form-message");
-      if (oldMsg) oldMsg.remove();
-
-      // ✅ Create and show success/error message
-      const messageBox = document.createElement("div");
-      messageBox.classList.add(
-        "form-message",
-        "mt-3",
-        "p-2",
-        "rounded",
-        "text-center"
-      );
-
-      if (result.success) {
-        messageBox.classList.add("bg-success", "text-white");
-        messageBox.textContent = result.message;
-        form.reset(); // clear form fields only if successful
-      } else {
-        messageBox.classList.add("bg-danger", "text-white");
-        messageBox.textContent = result.message;
-      }
-
-      form.appendChild(messageBox);
-
-      // ✅ Fade out message after a few seconds
-      setTimeout(() => {
-        messageBox.remove();
-      }, 5000);
-
-    } catch (error) {
-      console.error("Error submitting form:", error);
-      alert("Something went wrong! Please try again later.");
-    }
-  });
-});
-
-     
-  document.addEventListener('DOMContentLoaded', function () {
-    // Initialize AOS animations
-    AOS.init({ once: true, duration: 700 });
-
-    // Initialize Lucide icons
-    lucide.createIcons();
-
-    // ========================
-    // Sticky Header Scroll Effect
-    // ========================
-    const header = document.getElementById('header-sticky');
-    const onScroll = () => {
-      if (window.scrollY > 80) {
-        header.classList.add('scrolled');
-        document.body.classList.add('scrolled');
-      } else {
-        header.classList.remove('scrolled');
-        document.body.classList.remove('scrolled');
-      }
-    };
-    window.addEventListener('scroll', onScroll);
-    onScroll(); // run once on load
-
-    // ========================
-    // Smooth Scroll for Anchor Links
-    // ========================
-    document.querySelectorAll('a[href^="#"]').forEach(link => {
-      link.addEventListener('click', (e) => {
-        const href = link.getAttribute('href');
-        if (!href || href === '#') return;
-        if (href.startsWith('#')) {
-          e.preventDefault();
-          const el = document.querySelector(href);
-          if (el) {
-            el.scrollIntoView({ behavior: 'smooth', block: 'start' });
-          }
-        }
-      });
-    });
-  });
-
-
-document.addEventListener('DOMContentLoaded', function () {
-  const productBoxes = document.querySelectorAll('.product-box');
-  const modalProductName = document.getElementById('modalProductName');
-  const modalImage = document.getElementById('modalImage');
-  const modalPdfLink = document.getElementById('modalPdfLink');
-
-  productBoxes.forEach(box => {
-    box.addEventListener('click', function () {
-      const name = this.getAttribute('data-name');
-      const img = this.getAttribute('data-img');
-      const pdf = this.getAttribute('data-pdf');
-
-      modalProductName.textContent = name;
-      modalImage.src = img;
-      modalPdfLink.href = pdf;
-    });
-  });
-});
-
-
-</script>
-{% endblock content %}
+{% endblock %}

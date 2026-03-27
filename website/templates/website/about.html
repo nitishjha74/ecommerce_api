@@ -1,161 +1,89 @@
 {% extends 'website/starter.html' %}
 {% load static %}
 
-{% block page_title %}About Us{% endblock page_title %}
-
-{% block css %}
-<style>
-  /* Hero Section */
-  .about-hero {
-    position: relative;
-    width: 100%;
-    height: 400px;
-    overflow: hidden;
-  }
-
-  .about-hero img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-  }
-
-  .about-overlay {
-    position: absolute;
-    inset: 0;
-    background: rgba(0, 0, 0, 0.55);
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
-    color: #fff;
-    text-align: center;
-  }
-
-  .about-overlay h1 {
-    font-size: 2.5rem;
-    font-weight: 700;
-    margin-bottom: 0.5rem;
-  }
-
-  .about-overlay p {
-    font-size: 1.1rem;
-    color: #d1d5db;
-  }
-
-  /* Content Section */
-  .about-section {
-    padding: 80px 0;
-    color: #333;
-    margin: auto;
-    max-width: 1200px;
-  }
-
-  .about-section h2 {
-    font-weight: 700;
-    font-size: 1.8rem;
-    margin-bottom: 1rem;
-    color: var(--color-accent);
-  }
-
-  .about-section p {
-    font-size: 1.05rem;
-    line-height: 1.8;
-    margin-bottom: 1rem;
-  }
-
-  .about-section ul {
-    list-style-type: disc;
-    margin-left: 20px;
-    margin-bottom: 1.5rem;
-  }
-
-  .about-section ul li {
-    margin-bottom: 0.5rem;
-    font-weight: 500;
-  }
-
-  @media (max-width: 768px) {
-    .about-hero {
-      height: 250px;
-    }
-
-    .about-overlay h1 {
-      font-size: 1.8rem;
-    }
-  }
-</style>
-{% endblock css %}
+{% block page_title %}About Us{% endblock %}
 
 {% block content %}
-<!-- Hero Section -->
-<section class="about-hero container-fluid">
-  <img src="{% static 'website/images/42.jpg' %}" alt="About Us Banner">
-  <div class="about-overlay">
-    <h1>About Us</h1>
-    <p><a href="/" class="text-white hover:underline">Home</a> &gt; About Us</p>
-  </div>
-</section>
-
-<!-- About Content -->
-<section class="about-section ">
-  <div class="row justify-content-center">
-    <div class="col-lg-10 col-md-12">
-      <h2>Our Mission</h2>
-      <p>
-        India’s agricultural story shows a striking imbalance — while Punjab’s paddy yields exceed 6,000 kg/ha,
-        many states like West Bengal (2,865 kg/ha), Uttar Pradesh (2,760 kg/ha), Bihar (2,541 kg/ha),
-        Chhattisgarh (2,187 kg/ha), and Odisha (2,081 kg/ha) produce nearly 50% less in recent years.
-      </p>
-      <p>
-        This vast gap is not because of weaker farmers, but because of weaker support — lack of advanced inputs,
-        awareness, and modern solutions.
-      </p>
-      <p>
-        <strong>COLIX AGRO</strong> is here to change that. We are on a mission to bring cutting-edge agrochemicals,
-        innovative crop solutions, and scientific farming practices to every corner of India — helping farmers
-        boost yield, reduce losses, and realize their full potential.
-      </p>
-      <p>
-        Our goal is simple yet powerful — to make every Indian field more productive, every farmer more prosperous,
-        and India’s agriculture truly world-class.
-      </p>
-
-      <hr class="my-5">
-
-      <h2>About Us</h2>
-      <p>
-        At <strong>COLIX AGRO</strong>, we represent a new generation of agri-professionals — passionate, educated,
-        and driven to revolutionize Indian agriculture with modern science and technology. Founded by a team of
-        agriculture graduates with a deep understanding of today’s evolving farming ecosystem, we combine academic
-        expertise with real-world field experience to deliver practical, effective, and sustainable solutions for farmers.
-      </p>
-      <p>
-        Our focus lies in advanced crop nutrition, precision input management, and smart farming practices that help
-        farmers achieve higher yields, better quality, and stronger profitability. We specialize in nutritional
-        fertilizer management, guiding cultivators with the right balance of nutrients, application timing, and modern
-        agronomic techniques that make every acre more productive.
-      </p>
-
-      <p>
-        At the heart of <strong>COLIX AGRO</strong> is our commitment to educating and empowering farmers.
-        We believe progress in agriculture begins with knowledge — and our mission is to make that knowledge accessible
-        to every farmer through science-backed insights, demonstrations, and continuous field support.
-      </p>
-
-      <h2 class="mt-5">Our Core Values</h2>
-      <ul>
-        <li>Integrity in every commitment</li>
-        <li>Innovation in every solution</li>
-        <li>Impact in every field we touch</li>
-      </ul>
-
-      <p>
-        Our journey has just begun, but our vision is clear — to build a future where Indian farmers grow not just crops,
-        but confidence, prosperity, and sustainability.
-      </p>
-
-      <h3 class="text-center mt-5 font-semibold">COLIX AGRO — HARVESTING WEALTH</h3>
+<section class="page-hero page-hero-about">
+    <div class="container">
+        <div class="page-hero-content">
+            <span class="section-tag">About Organic</span>
+            <h1>Healthy grocery choices backed by freshness, trust, and convenience</h1>
+            <p>We connect families with fresh produce, organic essentials, and trusted local sourcing through a modern shopping experience.</p>
+        </div>
     </div>
-  </div>
 </section>
-{% endblock content %}
+
+<section class="section">
+    <div class="container">
+        <div class="row g-4 align-items-center">
+            <div class="col-lg-6">
+                <div class="content-card image-card">
+                    <img src="{% static 'website/images/green.jpg' %}" alt="About organic store">
+                </div>
+            </div>
+            <div class="col-lg-6">
+                <div class="content-card">
+                    <span class="section-tag">Who We Are</span>
+                    <h2>Built for mindful shopping and better everyday living</h2>
+                    <p>Organic is designed for customers who want clean, fresh, and reliable groceries without the hassle of traditional shopping. We focus on quality-first sourcing, smooth delivery, and easy browsing across every device.</p>
+                    <div class="info-points">
+                        <div class="info-point"><i class="fa-solid fa-circle-check"></i><span>Farm-fresh produce from curated suppliers</span></div>
+                        <div class="info-point"><i class="fa-solid fa-circle-check"></i><span>Fast delivery and secure packaging</span></div>
+                        <div class="info-point"><i class="fa-solid fa-circle-check"></i><span>Mobile-friendly shopping journey for every page</span></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="section section-soft">
+    <div class="container">
+        <div class="section-head">
+            <div>
+                <span class="section-tag">Why Choose Us</span>
+                <h4>What makes our grocery experience better</h4>
+            </div>
+        </div>
+        <div class="row g-4">
+            <div class="col-md-6 col-xl-3">
+                <div class="feature-box light full-height">
+                    <span class="feature-icon"><i class="fa-solid fa-leaf"></i></span>
+                    <div>
+                        <h6>Organic-first selection</h6>
+                        <p>Clean ingredients and responsibly sourced essentials.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-6 col-xl-3">
+                <div class="feature-box orange full-height">
+                    <span class="feature-icon"><i class="fa-solid fa-bolt"></i></span>
+                    <div>
+                        <h6>Quick fulfillment</h6>
+                        <p>Faster delivery windows for busy households.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-6 col-xl-3">
+                <div class="feature-box dark full-height">
+                    <span class="feature-icon"><i class="fa-solid fa-shield-heart"></i></span>
+                    <div>
+                        <h6>Trusted quality</h6>
+                        <p>Carefully reviewed sellers and better product standards.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-6 col-xl-3">
+                <div class="feature-box full-height">
+                    <span class="feature-icon"><i class="fa-solid fa-mobile-screen-button"></i></span>
+                    <div>
+                        <h6>Responsive design</h6>
+                        <p>Seamless browsing on desktop, tablet, and mobile.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

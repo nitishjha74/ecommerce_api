@@ -59,6 +59,36 @@ class ProductListView(View):
         }
         return render(request, self.template, context)
     
+
+
+class ProductDetailView(View):
+    template = app_name + 'product_detail.html'
+
+    def get(self, request, slug):
+        products = get_products_from_cache()
+        product = next((p for p in products if p.slug == slug), None)
+        if not product:
+            return render(request, '404.html', status=404)
+        
+        context = {
+            'product': product,
+        }
+        return render(request, self.template, context)
+    
+
+class WishlistView(View):
+    template = app_name + 'wishlist.html'
+
+    def get(self, request):
+        return render(request, self.template)   
+    
+
+class CartView(View):
+    template = app_name + 'cart.html'
+
+    def get(self, request):
+        return render(request, self.template)
+    
     
 class ContactPOSTView(View):
     @method_decorator(csrf_exempt, name='dispatch')
