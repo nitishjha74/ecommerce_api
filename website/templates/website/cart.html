@@ -1,0 +1,76 @@
+{% extends 'website/starter.html' %}
+{% load static %}
+
+{% block page_title %}Cart{% endblock %}
+
+{% block content %}
+<section class="page-hero page-hero-cart compact-hero">
+    <div class="container">
+        <div class="page-hero-content narrow">
+            <span class="section-tag">Shopping Cart</span>
+            <h1>Review your cart before checkout</h1>
+            <p>Keep your favorite groceries organized with a clean and fully responsive cart layout.</p>
+        </div>
+    </div>
+</section>
+
+<section class="section">
+    <div class="container">
+        <div class="row g-4 align-items-start">
+            <div class="col-lg-8">
+                <div class="cart-list-card">
+                    <div class="cart-item">
+                        <div class="cart-product">
+                            <img src="{% static 'website/images/green.png' %}" alt="Cart product">
+                            <div>
+                                <h5><a href="#" class="product-title-link">Farm Fresh Organic Pack</a></h5>
+                                <p>Fresh grocery • In stock</p>
+                            </div>
+                        </div>
+                        <div class="cart-meta">
+                            <span class="price">₹499</span>
+                            <div class="qty-box">
+                                <button type="button">-</button>
+                                <span>1</span>
+                                <button type="button">+</button>
+                            </div>
+                            <a href="#" class="remove-link">Remove</a>
+                        </div>
+                    </div>
+
+                    <div class="cart-item">
+                        <div class="cart-product">
+                            <img src="{% static 'website/images/42.jpg' %}" alt="Cart product">
+                            <div>
+                                <h5><a href="#" class="product-title-link">Seasonal Fruit Basket</a></h5>
+                                <p>Fruits • Freshly packed</p>
+                            </div>
+                        </div>
+                        <div class="cart-meta">
+                            <span class="price">₹799</span>
+                            <div class="qty-box">
+                                <button type="button">-</button>
+                                <span>2</span>
+                                <button type="button">+</button>
+                            </div>
+                            <a href="#" class="remove-link">Remove</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-lg-4">
+                <div class="summary-card">
+                    <h4>Order Summary</h4>
+                    <div class="summary-row"><span>Subtotal</span><strong>₹2,097</strong></div>
+                    <div class="summary-row"><span>Delivery</span><strong>Free</strong></div>
+                    <div class="summary-row"><span>Discount</span><strong>-₹120</strong></div>
+                    <div class="summary-row total"><span>Total</span><strong>₹1,977</strong></div>
+                    <button class="summary-btn">Proceed to Checkout</button>
+                    <a href="{% url 'website:product_list' %}" class="continue-link">Continue Shopping</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

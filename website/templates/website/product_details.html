@@ -1,0 +1,89 @@
+{% extends 'website/starter.html' %}
+{% load static %}
+
+{% block page_title %}Product Details{% endblock %}
+
+{% block content %}
+<section class="page-hero compact-hero">
+    <div class="container">
+        <div class="page-hero-content narrow">
+            <span class="section-tag">Product Details</span>
+            <h1>Fresh organic product with size, color, and quantity selection</h1>
+            <p>A responsive product details page with image zoom area and modern action controls.</p>
+        </div>
+    </div>
+</section>
+
+<section class="section">
+    <div class="container">
+        <div class="product-detail-layout">
+            <div class="product-gallery-card">
+                <div class="zoom-toolbar">
+                    <button type="button" id="zoom-in-btn" class="zoom-btn"><i class="fa-solid fa-plus"></i></button>
+                    <button type="button" id="zoom-out-btn" class="zoom-btn"><i class="fa-solid fa-minus"></i></button>
+                    <button type="button" id="zoom-reset-btn" class="zoom-btn"><i class="fa-solid fa-rotate-left"></i></button>
+                </div>
+                <div class="product-zoom-stage">
+                    <img id="zoom-product-image" src="{% static 'website/images/green.jpg' %}" alt="Organic product image">
+                </div>
+                <div class="product-thumb-row">
+                    <button class="thumb-btn active"><img src="{% static 'website/images/green.jpg' %}" alt="thumb"></button>
+                    <button class="thumb-btn"><img src="{% static 'website/images/42.jpg' %}" alt="thumb"></button>
+                    <button class="thumb-btn"><img src="{% static 'website/images/growth.avif' %}" alt="thumb"></button>
+                </div>
+            </div>
+
+            <div class="product-info-card">
+                <span class="section-tag">Best Seller</span>
+                <h2>Organic Fresh Harvest Selection</h2>
+                <div class="product-rating large-rating">
+                    <i class="fa-solid fa-star"></i>
+                    <i class="fa-solid fa-star"></i>
+                    <i class="fa-solid fa-star"></i>
+                    <i class="fa-solid fa-star"></i>
+                    <i class="fa-solid fa-star"></i>
+                    <span>4.9 • 126 reviews</span>
+                </div>
+                <p class="detail-price">₹1,299 <span>₹1,599</span></p>
+                <p class="detail-copy">Freshly sourced organic essentials packed for quality-conscious customers. Ideal for daily healthy meals and family grocery planning.</p>
+
+                <div class="option-group">
+                    <label>Choose Size</label>
+                    <div class="option-pills">
+                        <button class="option-pill active">500g</button>
+                        <button class="option-pill">1kg</button>
+                        <button class="option-pill">2kg</button>
+                    </div>
+                </div>
+
+                <div class="option-group">
+                    <label>Choose Color Pack</label>
+                    <div class="color-options">
+                        <button class="color-dot green active" aria-label="Green"></button>
+                        <button class="color-dot yellow" aria-label="Yellow"></button>
+                        <button class="color-dot orange" aria-label="Orange"></button>
+                    </div>
+                </div>
+
+                <div class="option-group">
+                    <label>Quantity</label>
+                    <div class="qty-box detail-qty-box">
+                        <button type="button">-</button>
+                        <span>1</span>
+                        <button type="button">+</button>
+                    </div>
+                </div>
+
+                <div class="detail-actions">
+                    <a href="{% url 'website:product_list' %}" class="add-cart-btn large-btn">Add to cart</a>
+                    <a href="{% url 'website:product_list' %}" class="outline-btn">Add to wishlist</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+{% block extra_js %}
+<script src="{% static 'website/js/product-details.js' %}"></script>
+{% endblock %}
+{% endblock %}

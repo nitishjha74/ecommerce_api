@@ -1,0 +1,39 @@
+{% extends 'website/starter.html' %}
+{% load static %}
+
+{% block page_title %}Wishlist{% endblock %}
+
+{% block content %}
+<section class="page-hero page-hero-wishlist compact-hero">
+    <div class="container">
+        <div class="page-hero-content narrow">
+            <span class="section-tag">Wishlist</span>
+            <h1>Save products you love for later</h1>
+            <p>Your wishlist is designed to stay neat, visual, and fully responsive across all devices.</p>
+        </div>
+    </div>
+</section>
+
+<section class="section">
+    <div class="container">
+        <div class="row g-4">
+            {% for i in "123456" %}
+            <div class="col-12 col-sm-6 col-xl-4">
+                <div class="wishlist-card">
+                    <button class="wishlist-remove"><i class="fa-solid fa-xmark"></i></button>
+                    <div class="wishlist-image">
+                        <img src="{% static 'website/images/growth.avif' %}" alt="Wishlist item">
+                    </div>
+                    <small class="product-category">Organic Choice</small>
+                    <h5><a href="#" class="product-title-link">Healthy Grocery Selection</a></h5>
+                    <div class="wishlist-bottom">
+                        <p>₹599 <span>₹799</span></p>
+                        <a href="{% url 'website:cart' %}" class="add-cart-btn">Add to cart</a>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+{% endblock %}

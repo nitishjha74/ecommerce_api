@@ -1,0 +1,89 @@
+{% extends 'website/starter.html' %}
+{% load static %}
+
+{% block page_title %}About Us{% endblock %}
+
+{% block content %}
+<section class="page-hero page-hero-about">
+    <div class="container">
+        <div class="page-hero-content">
+            <span class="section-tag">About Organic</span>
+            <h1>Healthy grocery choices backed by freshness, trust, and convenience</h1>
+            <p>We connect families with fresh produce, organic essentials, and trusted local sourcing through a modern shopping experience.</p>
+        </div>
+    </div>
+</section>
+
+<section class="section">
+    <div class="container">
+        <div class="row g-4 align-items-center">
+            <div class="col-lg-6">
+                <div class="content-card image-card">
+                    <img src="{% static 'website/images/green.jpg' %}" alt="About organic store">
+                </div>
+            </div>
+            <div class="col-lg-6">
+                <div class="content-card">
+                    <span class="section-tag">Who We Are</span>
+                    <h2>Built for mindful shopping and better everyday living</h2>
+                    <p>Organic is designed for customers who want clean, fresh, and reliable groceries without the hassle of traditional shopping. We focus on quality-first sourcing, smooth delivery, and easy browsing across every device.</p>
+                    <div class="info-points">
+                        <div class="info-point"><i class="fa-solid fa-circle-check"></i><span>Farm-fresh produce from curated suppliers</span></div>
+                        <div class="info-point"><i class="fa-solid fa-circle-check"></i><span>Fast delivery and secure packaging</span></div>
+                        <div class="info-point"><i class="fa-solid fa-circle-check"></i><span>Mobile-friendly shopping journey for every page</span></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="section section-soft">
+    <div class="container">
+        <div class="section-head">
+            <div>
+                <span class="section-tag">Why Choose Us</span>
+                <h4>What makes our grocery experience better</h4>
+            </div>
+        </div>
+        <div class="row g-4">
+            <div class="col-md-6 col-xl-3">
+                <div class="feature-box light full-height">
+                    <span class="feature-icon"><i class="fa-solid fa-leaf"></i></span>
+                    <div>
+                        <h6>Organic-first selection</h6>
+                        <p>Clean ingredients and responsibly sourced essentials.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-6 col-xl-3">
+                <div class="feature-box orange full-height">
+                    <span class="feature-icon"><i class="fa-solid fa-bolt"></i></span>
+                    <div>
+                        <h6>Quick fulfillment</h6>
+                        <p>Faster delivery windows for busy households.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-6 col-xl-3">
+                <div class="feature-box dark full-height">
+                    <span class="feature-icon"><i class="fa-solid fa-shield-heart"></i></span>
+                    <div>
+                        <h6>Trusted quality</h6>
+                        <p>Carefully reviewed sellers and better product standards.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-6 col-xl-3">
+                <div class="feature-box full-height">
+                    <span class="feature-icon"><i class="fa-solid fa-mobile-screen-button"></i></span>
+                    <div>
+                        <h6>Responsive design</h6>
+                        <p>Seamless browsing on desktop, tablet, and mobile.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

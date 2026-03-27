@@ -1,0 +1,274 @@
+{% extends 'website/starter.html' %}
+{% load static %}
+
+{% block page_title %}Home{% endblock %}
+
+{% block content %}
+<section class="hero-organic">
+    <div class="container">
+        <div class="row align-items-center g-4">
+            <div class="col-lg-6">
+                <div class="hero-copy">
+                    <span class="hero-badge"><i class="fa-solid fa-leaf"></i> 100% Organic • Same day delivery</span>
+                    <h1><span>Organic</span> Foods at your Doorsteps</h1>
+                    <p>Fresh vegetables, fruits, dairy, and pantry essentials sourced with care and delivered faster.</p>
+
+                    <div class="hero-actions">
+                        <a href="{% url 'website:product_list' %}" class="btn btn-success btn-hero">Start Shopping</a>
+                        <a href="{% url 'website:about' %}" class="btn btn-dark btn-hero btn-hero-secondary">Join Now</a>
+                    </div>
+
+                    <div class="stats mt-4">
+                        <div><strong>14k+</strong><br>Products</div>
+                        <div><strong>50k+</strong><br>Customers</div>
+                        <div><strong>10+</strong><br>Stores</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-lg-6">
+                <div class="hero-visual">
+                    <img src="{% static 'website/images/green.jpg' %}" class="img-fluid" alt="Organic groceries">
+                    <div class="hero-floating-card">
+                        <small>Today’s Pick</small>
+                        <h5>Fresh harvest box</h5>
+                        <p>Seasonal vegetables directly from local farms.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="features-strip">
+    <div class="container">
+        <div class="features-grid">
+            <div class="feature-box">
+                <span class="feature-icon"><i class="fa-solid fa-seedling"></i></span>
+                <div>
+                    <h6>Fresh from farm</h6>
+                    <p>Picked daily and packed with care.</p>
+                </div>
+            </div>
+            <div class="feature-box dark">
+                <span class="feature-icon"><i class="fa-solid fa-leaf"></i></span>
+                <div>
+                    <h6>100% Organic</h6>
+                    <p>Certified quality and natural goodness.</p>
+                </div>
+            </div>
+            <div class="feature-box orange">
+                <span class="feature-icon"><i class="fa-solid fa-truck-fast"></i></span>
+                <div>
+                    <h6>Free delivery</h6>
+                    <p>On eligible orders across your city.</p>
+                </div>
+            </div>
+            <div class="feature-box light">
+                <span class="feature-icon"><i class="fa-solid fa-store"></i></span>
+                <div>
+                    <h6>Trusted stores</h6>
+                    <p>Curated sellers and local partners.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="section">
+    <div class="container">
+        <div class="section-head">
+            <div>
+                <span class="section-tag">Categories</span>
+                <h4>Shop by department</h4>
+            </div>
+        </div>
+
+        <div class="category-row">
+            <a href="{% url 'website:product_list' %}" class="category-item">
+                <div class="category-thumb"><img src="{% static 'website/images/2.png' %}" alt="Vegetables"></div>
+                <p>Vegetables</p>
+            </a>
+            <a href="{% url 'website:product_list' %}" class="category-item">
+                <div class="category-thumb"><img src="{% static 'website/images/3.png' %}" alt="Fruits"></div>
+                <p>Fruits</p>
+            </a>
+            <a href="{% url 'website:product_list' %}" class="category-item">
+                <div class="category-thumb"><img src="{% static 'website/images/11.png' %}" alt="Dairy"></div>
+                <p>Dairy</p>
+            </a>
+            <a href="{% url 'website:product_list' %}" class="category-item">
+                <div class="category-thumb"><img src="{% static 'website/images/growth.png' %}" alt="Bread"></div>
+                <p>Bread</p>
+            </a>
+            <a href="{% url 'website:product_list' %}" class="category-item">
+                <div class="category-thumb"><img src="{% static 'website/images/progress.png' %}" alt="Beverages"></div>
+                <p>Beverages</p>
+            </a>
+            <a href="{% url 'website:product_list' %}" class="category-item">
+                <div class="category-thumb"><img src="{% static 'website/images/Trust.png' %}" alt="Snacks"></div>
+                <p>Snacks</p>
+            </a>
+        </div>
+    </div>
+</section>
+
+<section class="section section-soft">
+    <div class="container">
+        <div class="section-head">
+            <div>
+                <span class="section-tag">Curated Picks</span>
+                <h4>Best selling products</h4>
+            </div>
+        </div>
+
+        <div class="row g-4">
+            {% for i in "1234" %}
+            <div class="col-md-6 col-xl-3">
+                <div class="product-card">
+                    <span class="product-badge">15% Off</span>
+                    <a href="{% url 'website:wishlist' %}" class="wishlist-btn"><i class="fa-regular fa-heart"></i></a>
+                    <a href="{% url 'website:product_list' %}" class="product-link-wrap">
+                        <div class="product-image-wrap">
+                            <img src="{% static 'website/images/green.png' %}" alt="Product">
+                            <div class="quick-view">Quick view</div>
+                        </div>
+                    </a>
+                    <small class="product-category">Fresh grocery</small>
+                    <h6><a href="{% url 'website:product_list' %}" class="product-title-link">Farm Fresh Organic Pack</a></h6>
+                    <div class="product-rating">
+                        <i class="fa-solid fa-star"></i>
+                        <i class="fa-solid fa-star"></i>
+                        <i class="fa-solid fa-star"></i>
+                        <i class="fa-solid fa-star"></i>
+                        <i class="fa-solid fa-star"></i>
+                        <span>4.8</span>
+                    </div>
+                    <div class="product-bottom">
+                        <p>₹499 <span>₹699</span></p>
+                        <a href="{% url 'website:cart' %}" class="add-cart-btn">Add to cart</a>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+<section class="section">
+    <div class="container">
+        <div class="row g-4 align-items-stretch">
+            <div class="col-lg-6">
+                <div class="promo promo-sale large">
+                    <span>Weekend Sale</span>
+                    <h3>Items on SALE</h3>
+                    <p>Fresh fruits and grocery essentials with exciting discounts.</p>
+                    <a href="{% url 'website:product_list' %}">Explore deals</a>
+                </div>
+            </div>
+
+            <div class="col-lg-6">
+                <div class="promo promo-combo small">
+                    <span>Combo Offers</span>
+                    <h3>Breakfast bundle savings</h3>
+                </div>
+                <div class="promo promo-coupon small mt-4">
+                    <span>Discount Coupons</span>
+                    <h3>Save on your next order</h3>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="section section-soft">
+    <div class="container">
+        <div class="section-head">
+            <div>
+                <span class="section-tag">Featured</span>
+                <h4>Featured products</h4>
+            </div>
+        </div>
+
+        <div class="row g-4">
+            {% for i in "123456" %}
+            <div class="col-6 col-md-4 col-xl-2">
+                <a href="{% url 'website:product_list' %}" class="product-card small product-card-link">
+                    <div class="product-image-wrap compact">
+                        <img src="{% static 'website/images/42.jpg' %}" alt="Featured item">
+                    </div>
+                    <small class="product-category">Organic</small>
+                    <p>Featured Item</p>
+                </a>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+<section class="newsletter">
+    <div class="container">
+        <div class="newsletter-box text-center">
+            <span class="section-tag light">Newsletter</span>
+            <h3>Get 25% Discount</h3>
+            <p>Join our community for fresh offers, healthy tips, and exclusive member savings.</p>
+            <div class="newsletter-form">
+                <input type="text" placeholder="Your name">
+                <input type="email" placeholder="Enter email">
+                <button class="btn btn-success">Submit</button>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="section">
+    <div class="container">
+        <div class="section-head">
+            <div>
+                <span class="section-tag">Most Popular</span>
+                <h4>Most popular products</h4>
+            </div>
+        </div>
+
+        <div class="row g-4">
+            {% for i in "123456" %}
+            <div class="col-6 col-md-4 col-xl-2">
+                <a href="{% url 'website:product_list' %}" class="product-card small product-card-link">
+                    <div class="product-image-wrap compact">
+                        <img src="{% static 'website/images/growth.avif' %}" alt="Popular item">
+                    </div>
+                    <small class="product-category">Popular</small>
+                    <p>Popular Item</p>
+                </a>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+<section class="section section-soft">
+    <div class="container">
+        <div class="section-head">
+            <div>
+                <span class="section-tag">Blog</span>
+                <h4>Our Recent Blog</h4>
+            </div>
+        </div>
+
+        <div class="row g-4">
+            {% for i in "123" %}
+            <div class="col-md-4">
+                <div class="blog-card">
+                    <img src="{% static 'website/images/green.jpg' %}" alt="Blog image">
+                    <div class="blog-content">
+                        <h6>Healthy grocery habits for every home</h6>
+                        <p>Discover simple ways to choose better produce and build a healthier weekly shopping routine.</p>
+                        <a href="{% url 'website:about' %}">Read more</a>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+{% endblock %}

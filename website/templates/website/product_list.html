@@ -1,0 +1,87 @@
+{% extends 'website/starter.html' %}
+{% load static %}
+
+{% block page_title %}Products{% endblock %}
+
+{% block content %}
+<section class="page-hero compact-hero">
+    <div class="container">
+        <div class="page-hero-content narrow">
+            <span class="section-tag">Shop</span>
+            <h1>Browse our organic product collection</h1>
+            <p>Explore fresh grocery essentials with modern filters, clean cards, and a mobile-friendly product grid.</p>
+        </div>
+    </div>
+</section>
+
+<section class="section">
+    <div class="container">
+        <div class="shop-layout">
+            <aside class="filter-sidebar">
+                <div class="filter-card">
+                    <h5>Filter Products</h5>
+                    <div class="filter-group">
+                        <label>Search</label>
+                        <input type="text" placeholder="Search products">
+                    </div>
+                    <div class="filter-group">
+                        <label>Category</label>
+                        <div class="filter-checks">
+                            <label><input type="checkbox"> Vegetables</label>
+                            <label><input type="checkbox"> Fruits</label>
+                            <label><input type="checkbox"> Dairy</label>
+                            <label><input type="checkbox"> Snacks</label>
+                        </div>
+                    </div>
+                    <div class="filter-group">
+                        <label>Price</label>
+                        <input type="range" min="100" max="5000" value="1500">
+                    </div>
+                </div>
+            </aside>
+
+            <div class="shop-content">
+                <div class="shop-toolbar">
+                    <p>Showing 12 products</p>
+                    <select>
+                        <option>Sort by latest</option>
+                        <option>Price low to high</option>
+                        <option>Price high to low</option>
+                    </select>
+                </div>
+
+                <div class="row g-4">
+                    {% for i in "12345678" %}
+                    <div class="col-12 col-sm-6 col-xl-4">
+                        <div class="product-card">
+                            <span class="product-badge">New</span>
+                            <a href="{% url 'website:product_list' %}" class="wishlist-btn"><i class="fa-regular fa-heart"></i></a>
+                            <a href="#" class="product-link-wrap">
+                                <div class="product-image-wrap">
+                                    <img src="{% static 'website/images/green.png' %}" alt="Product">
+                                    <div class="quick-view">View details</div>
+                                </div>
+                            </a>
+                            <small class="product-category">Organic Grocery</small>
+                            <h6><a href="#" class="product-title-link">Premium Organic Pack</a></h6>
+                            <div class="product-rating">
+                                <i class="fa-solid fa-star"></i>
+                                <i class="fa-solid fa-star"></i>
+                                <i class="fa-solid fa-star"></i>
+                                <i class="fa-solid fa-star"></i>
+                                <i class="fa-solid fa-star"></i>
+                                <span>4.9</span>
+                            </div>
+                            <div class="product-bottom">
+                                <p>₹899 <span>₹1,099</span></p>
+                                <a href="{% url 'website:product_list' %}" class="add-cart-btn">Add to cart</a>
+                            </div>
+                        </div>
+                    </div>
+                    {% endfor %}
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

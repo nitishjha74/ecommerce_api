@@ -1,0 +1,155 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block page_title %}Organic{% endblock %}</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <link rel="stylesheet" href="{% static 'website/styles/styles.css' %}">
+    {% block extra_css %}{% endblock %}
+</head>
+<body>
+
+<!-- 📍 LOCATION MODAL -->
+<div class="location-modal" id="locationModal">
+    <div class="location-box">
+        <div class="location-modal-head">
+            <div>
+                <h5>Select your location</h5>
+                <p>Auto detect your current location or enter it manually.</p>
+            </div>
+            <button type="button" id="close-location-btn" class="location-close-btn" aria-label="Close modal">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+        </div>
+
+        <button id="detect-location-btn" class="btn btn-success w-100 mb-3 location-action-btn" type="button">
+            <i class="fa-solid fa-location-crosshairs"></i>
+            Detect My Location
+        </button>
+
+        <div class="location-divider"><span>or enter manually</span></div>
+
+        <input type="text" id="manual-location" class="form-control location-input" placeholder="Enter your city, area, or address">
+        <small id="location-status-text" class="location-status-text">We’ll use this to show local delivery availability.</small>
+
+        <div class="location-modal-actions">
+            <button id="save-location-btn" class="btn btn-dark location-save-btn" type="button">Save</button>
+            <button id="cancel-location-btn" class="btn btn-light location-cancel-btn" type="button">Cancel</button>
+        </div>
+    </div>
+</div>
+
+<!-- 🔝 TOP BAR -->
+<div class="top-bar">
+    <div class="container top-bar-inner">
+        <button type="button" class="top-bar-item top-location-trigger" id="open-location-modal-btn">
+            <i class="fa-solid fa-location-dot"></i>
+            <span id="device-location-text">Select your location</span>
+            <i class="fa-solid fa-angle-down"></i>
+        </button>
+        <div class="top-bar-item"><i class="fa-solid fa-truck-fast"></i> Free Delivery on orders above ₹500</div>
+    </div>
+</div>
+
+<!-- 🧭 MAIN NAVBAR -->
+<nav class="navbar navbar-expand-lg main-navbar">
+    <div class="container navbar-shell">
+        <a class="navbar-brand logo" href="/">
+            <span class="logo-icon"><i class="fa-solid fa-leaf"></i></span>
+            <span>
+                <strong>Organic</strong>
+                <small>Fresh groceries daily</small>
+            </span>
+        </a>
+
+        <form class="search-box" role="search">
+            <i class="fa-solid fa-magnifying-glass"></i>
+            <input type="text" placeholder="Search for more than 20,000 products">
+        </form>
+
+        <div class="nav-icons">
+            <a href="{% url 'website:wishlist' %}" class="nav-icon-btn"><i class="fa-regular fa-heart"></i></a>
+            <a href="{% url 'website:cart' %}" class="nav-icon-btn cart-btn">
+                <i class="fa-solid fa-cart-shopping"></i>
+                <span class="cart-count">2</span>
+            </a>
+            <a href="#" class="nav-icon-btn"><i class="fa-regular fa-user"></i></a>
+        </div>
+    </div>
+</nav>
+
+<!-- 📂 CATEGORY MENU -->
+<div class="category-bar">
+    <div class="container category-bar-inner">
+        <div class="category-links">
+            <a href="{% url 'website:product_list' %}">All Categories</a>
+            <a href="{% url 'website:product_list' %}">Vegetables</a>
+            <a href="{% url 'website:product_list' %}">Fruits</a>
+            <a href="{% url 'website:product_list' %}">Dairy</a>
+            <a href="{% url 'website:product_list' %}">Snacks</a>
+        </div>
+
+        <div class="page-links">
+            <a href="/">Home</a>
+            <a href="{% url 'website:about' %}">About</a>
+            <a href="{% url 'website:product_list' %}">Shop</a>
+        </div>
+    </div>
+</div>
+
+{% block content %}{% endblock %}
+
+<footer class="footer">
+    <div class="container footer-grid">
+        <div>
+            <h5>Organic</h5>
+            <p>Fresh groceries, healthy choices, and same-day convenience for modern families.</p>
+            <div class="footer-socials">
+                <a href="#"><i class="fa-brands fa-facebook-f"></i></a>
+                <a href="#"><i class="fa-brands fa-instagram"></i></a>
+                <a href="#"><i class="fa-brands fa-linkedin-in"></i></a>
+            </div>
+        </div>
+        <div>
+            <h6>Quick Links</h6>
+            <ul>
+                <li><a href="/">Home</a></li>
+                <li><a href="{% url 'website:about' %}">About</a></li>
+                <li><a href="{% url 'website:product_list' %}">Shop</a></li>
+                <li><a href="{% url 'website:wishlist' %}">Wishlist</a></li>
+            </ul>
+        </div>
+        <div>
+            <h6>Customer Service</h6>
+            <ul>
+                <li><a href="{% url 'website:cart' %}">Track Order</a></li>
+                <li><a href="#">Help Center</a></li>
+                <li><a href="#">Returns</a></li>
+                <li><a href="#">Privacy Policy</a></li>
+            </ul>
+        </div>
+        <div>
+            <h6>Subscribe</h6>
+            <div class="footer-subscribe">
+                <input type="email" placeholder="Your email address">
+                <button type="button">Join</button>
+            </div>
+        </div>
+    </div>
+    <div class="container footer-bottom">
+        <p>© 2026 All rights reserved</p>
+    </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+<script src="{% static 'website/js/location.js' %}"></script>
+{% block extra_js %}{% endblock %}
+</body>
+</html>

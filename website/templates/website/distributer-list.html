@@ -1,0 +1,232 @@
+{% extends 'website/starter.html' %}
+{% load static %}
+{% block page_title %}Distributer{% endblock page_title %}
+{% block css %}
+<style>
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+
+  body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(135deg, #982b00 0%, #001f91 50%, #b45d00 100%);
+    min-height: 100vh;
+    padding: 20px;
+  }
+
+  .header {
+    text-align: center;
+    margin-bottom: 30px;
+    color: white;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+    margin-top: 4rem
+  }
+
+  .header h1 {
+    font-size: 2.5em;
+    margin-bottom: 10px;
+    letter-spacing: 2px;
+  }
+
+  .header p {
+    font-size: 1.2em;
+    opacity: 0.9;
+  }
+
+  .container {
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  .cards-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+    gap: 25px;
+    padding: 20px 0;
+  }
+
+  .pincode-card {
+    background: linear-gradient(145deg, rgba(255, 255, 255, 0.95), rgba(255, 255, 255, 0.9));
+    border-radius: 15px;
+    overflow: hidden;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+    transition: all 0.3s ease;
+    border: 2px solid transparent;
+  }
+
+  .pincode-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 12px 35px rgba(139, 47, 15, 0.3);
+    border-color: #8b2f0f;
+  }
+
+  .card-header {
+    background: #8b2f0f;
+    color: white;
+    padding: 20px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .card-header::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: linear-gradient(45deg, transparent, rgba(255, 255, 255, 0.1), transparent);
+    transform: rotate(45deg);
+    transition: all 0.6s ease;
+  }
+
+  .pincode-card:hover .card-header::before {
+    animation: shine 0.6s ease-in-out;
+  }
+
+  @keyframes shine {
+    0% {
+      transform: translateX(-100%) translateY(-100%) rotate(45deg);
+    }
+
+    100% {
+      transform: translateX(100%) translateY(100%) rotate(45deg);
+    }
+  }
+
+  .pincode {
+    font-size: 1.8em;
+    font-weight: bold;
+    margin-bottom: 5px;
+    letter-spacing: 1px;
+  }
+
+  .area-name {
+    font-size: 1.1em;
+    opacity: 0.9;
+    font-weight: 300;
+  }
+
+  .card-body {
+    padding: 25px;
+  }
+
+  .center-item {
+    background: linear-gradient(135deg, #8b2f0f, #a8370f);
+    margin-bottom: 15px;
+    padding: 18px;
+    border-radius: 10px;
+    border-left: 4px solid #8b2f0f;
+    transition: all 0.2s ease;
+    position: relative;
+    color: white;
+  }
+
+  .center-item:hover {
+    color: white;
+    transform: translateX(5px);
+    box-shadow: 0 4px 12px rgba(139, 47, 15, 0.2);
+  }
+
+  .center-name {
+    font-weight: bold;
+    font-size: 1.1em;
+    margin-bottom: 8px;
+    color: white;
+    transition: color 0.2s ease;
+  }
+
+  .center-item:hover .center-name {
+    color: white;
+  }
+
+  .center-address {
+    font-size: 0.95em;
+    color: white;
+    line-height: 1.4;
+    transition: color 0.2s ease;
+  }
+
+  .center-item:hover .center-address {
+    color: rgba(255, 255, 255, 0.9);
+  }
+
+  .center-contact {
+    font-size: 0.9em;
+    color: white;
+    margin-top: 8px;
+    font-weight: 500;
+    transition: color 0.2s ease;
+  }
+
+  .center-item:hover .center-contact {
+    color: rgba(255, 255, 255, 0.9);
+  }
+
+  .no-results {
+    text-align: center;
+    color: white;
+    font-size: 1.2em;
+    margin-top: 50px;
+    opacity: 0.8;
+  }
+
+  @media (max-width: 768px) {
+    .cards-grid {
+      grid-template-columns: 1fr;
+      gap: 20px;
+      padding: 10px 0;
+    }
+
+    .header h1 {
+      font-size: 2em;
+    }
+
+    .pincode {
+      font-size: 1.5em;
+    }
+  }
+</style>
+{% endblock css %}
+{% block content %}
+
+<!-- Distributer Heading -->
+<div class="header">
+  <h1>Distribution Centers</h1>
+  <p>Find centers by pincode across different regions</p>
+</div>
+
+<div class="container">
+  <div class="cards-grid" id="cardsContainer">
+
+    {% for pincode,obj in distributer_list.items %}
+    <div class="pincode-card">
+      <div class="card-header">
+        <div class="pincode">{{pincode}}</div>
+        <div class="area-name">ZIP/PIN Code</div>
+      </div>
+      <div class="card-body">
+        {% for user in obj %}
+        <div class="center-item">
+          <div class="center-name">{{ user.full_name }}</div>
+          <div class="center-address">{{ user.address }}</div>
+          <div class="center-contact">📞 {{ user.contact1 }}</div>
+        </div>
+        {% endfor %}
+      </div>
+    </div>
+    {% endfor %}
+
+  </div>
+
+  <div class="no-results" id="noResults" style="display: none;">
+    No distribution centers found matching your search.
+  </div>
+</div>
+<!-- Distributer -->
+{% endblock content %}
+{% block script %}
+{% endblock script %}
